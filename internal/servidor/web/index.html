@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dataspace-tck</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilo.css">
+<!-- The JS lives in a file: the service CSP (script-src 'self') blocks inline JS. -->
+<script src="app.js" defer></script>
+</head>
+<body>
+<header class="banda">
+  <div class="banda-in">
+    <div class="marca">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#1c3f94"/><circle cx="9" cy="16" r="3.2" fill="#a68cff"/><circle cx="23" cy="16" r="3.2" fill="#fff"/><path d="M13 13.2h6.2M19.2 13.2l-2-1.8M19 18.8h-6.2M12.8 18.8l2 1.8" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/></svg>
+      <div>
+        <h1>dataspace-tck</h1>
+        <p>DSP 2025-1 · DCP 1.0 · nothing stored</p>
+      </div>
+    </div>
+    <nav class="vista" role="tablist" aria-label="View">
+      <button role="tab" id="v-guiado" aria-selected="true">Guided</button>
+      <button role="tab" id="v-experto" aria-selected="false">JSON plan</button>
+    </nav>
+  </div>
+  <div class="servicio"><div class="banda-in" id="servicio"><span>checking the service…</span></div></div>
+</header>
+
+<main>
+  <!-- ======================= modo guiado ======================= -->
+  <section id="guiado">
+    <ol class="pasos" id="pasos">
+      <li data-paso="1"><span class="marcador">1</span>What to test</li>
+      <li data-paso="2"><span class="marcador">2</span>Your identity</li>
+      <li data-paso="3"><span class="marcador">3</span>Configuration</li>
+      <li data-paso="4"><span class="marcador">4</span>Run</li>
+    </ol>
+
+    <div class="panel" data-panel="1">
+      <h2>What do you want to check?</h2>
+      <p class="msg">Every test runs against <em>your</em> connector and the TCK plays the other side: you need neither a second connector nor any deployment. Nothing you send is stored: each report lives in memory and expires on its own.</p>
+      <div class="modos" id="modos"></div>
+    </div>
+
+    <div class="panel" data-panel="2" hidden>
+      <h2>Your identity in the data space</h2>
+      <p class="msg">The TCK only tests connectors of whoever proves control of their DID, so it cannot be used against third parties. The permit you get restricts the plan's URLs to the hosts your DID declares.</p>
+      <label class="campo">
+        <span>Your DID</span>
+        <input id="did" placeholder="did:web:connector.your-company.com" autocomplete="off" spellcheck="false">
+        <small>The participant's DID: the one that signs your DCP tokens and is the subject of your credentials.</small>
+      </label>
+      <div id="control"></div>
+      <div class="acciones">
+        <button class="sec" data-ir="1">Back</button>
+        <button id="a-config" disabled>Continue</button>
+      </div>
+    </div>
+
+    <div class="panel" data-panel="3" hidden>
+      <h2 id="t-config">Configuration</h2>
+      <div id="antes"></div>
+      <form id="form" autocomplete="off" novalidate></form>
+      <details class="plan">
+        <summary>Show the plan that will be sent</summary>
+        <pre id="plan-vista"></pre>
+        <button class="sec" id="a-experto" type="button">Edit it as JSON</button>
+      </details>
+      <div class="acciones">
+        <button class="sec" id="atras-config">Back</button>
+        <button id="lanzar">Run</button>
+      </div>
+      <p class="error" id="err-config" hidden></p>
+    </div>
+
+    <div class="panel" data-panel="4" hidden>
+      <div id="ejecucion"></div>
+      <div class="acciones">
+        <button class="sec" data-ir="3">Change configuration</button>
+        <button class="sec" data-ir="1">Another test</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= modo experto ======================= -->
+  <section id="experto" hidden>
+    <div class="dos">
+      <div class="panel">
+        <h2>Plan</h2>
+        <p class="msg">The same format as <code>dstck run -plan</code>. Keys under <code>…headers</code> and those containing <code>secret</code> or <code>token</code> never appear in the report.</p>
+        <textarea id="json" spellcheck="false"></textarea>
+        <div class="acciones">
+          <button class="sec" id="ejemplo">Example plan</button>
+          <button id="lanzar-json">Run</button>
+        </div>
+        <p class="error" id="err-json" hidden></p>
+      </div>
+      <div class="panel"><div id="ejecucion-json"><p class="msg">Results show up here, case by case.</p></div></div>
+    </div>
+  </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,14 @@
+name: New case or connector family
+description: Propose a check, or a driver for another connector's management API.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: what
+    attributes: {label: What should be checked or supported}
+    validations: {required: true}
+  - type: input
+    id: reference
+    attributes: {label: Specification reference, placeholder: "DSP 2025-1 §Transfer Process"}
+  - type: textarea
+    id: why
+    attributes: {label: Why it matters for data space participants}

@@ -1,0 +1,19 @@
+{
+  "name": "kind · the TCK obtains its credentials from the sandbox issuer",
+  "levels": [
+    "identity"
+  ],
+  "cases": [
+    "IDN:*"
+  ],
+  "_issuer": "`sandbox` is replaced by the service with its issuer's DID and definitions.",
+  "identity": {
+    "did_http": true
+  },
+  "network": {
+    "search_domain": "dataspace-mvd"
+  },
+  "issuer": {
+    "did": "sandbox"
+  }
+}

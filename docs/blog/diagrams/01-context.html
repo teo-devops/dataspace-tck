@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One connector is enough</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:  #f7f7f1;
+      --color-ink:    #000000;
+      --color-muted:  #5f5f5a;
+      --color-accent: #244cff;
+      --font-sans:    'Geist', system-ui, sans-serif;
+      --font-title:   'Inter', system-ui, sans-serif;
+      --font-mono:    'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; color: var(--color-accent); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-title); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2.4rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1200px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">dataspace-tck · context</p>
+    <h1>One connector is enough: the TCK plays the other participant</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1200 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="context-title context-desc">
+        <title id="context-title">One connector is enough</title>
+        <desc id="context-desc">The connector under test talks DSP and exchanges data with dataspace-tck, which gets its own credentials from the data space issuer, runs the plan sent by a person or a CI pipeline, and returns a report with evidence.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f5f5a"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#244cff"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f63c4"/></marker>
+          <marker id="arrow-contract" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a4fc9"/></marker>
+          <marker id="arrow-contract-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6a4fc9"/></marker>
+          <marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1f63c4"/></marker>
+          <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="0.9" fill="rgba(0,0,0,0.075)"/>
+          </pattern>
+        </defs>
+
+        <rect width="100%" height="100%" fill="#f7f7f1"/>
+        <rect width="100%" height="100%" fill="url(#dots)"/>
+
+        <!-- ============ arrows (before nodes) ============ -->
+        <!-- contract: TCK <-> connector, DSP messages -->
+        <line x1="360" y1="236" x2="520" y2="236" stroke="#6a4fc9" stroke-width="1.6" marker-start="url(#arrow-contract-start)" marker-end="url(#arrow-contract)"/>
+        <rect x="384" y="210" width="112" height="16" rx="2" fill="#f7f7f1"/>
+        <text x="440" y="222" fill="#6a4fc9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DSP · CONTRACT</text>
+
+        <!-- data: connector <-> TCK -->
+        <line x1="360" y1="284" x2="520" y2="284" stroke="#1f63c4" stroke-width="1.6" marker-start="url(#arrow-link-start)" marker-end="url(#arrow-link)"/>
+        <rect x="388" y="292" width="104" height="16" rx="2" fill="#f7f7f1"/>
+        <text x="440" y="304" fill="#1f63c4" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DATA TRANSFER</text>
+
+        <!-- TCK -> issuer: its own credentials (DCP) -->
+        <path d="M 800,236 H 852 Q 860,236 860,228 V 152 Q 860,144 868,144 H 920" fill="none" stroke="#6a4fc9" stroke-width="1.4" marker-end="url(#arrow-contract)"/>
+        <rect x="764" y="172" width="88" height="16" rx="2" fill="#f7f7f1"/>
+        <text x="808" y="184" fill="#6a4fc9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CREDENTIALS</text>
+
+        <!-- TCK -> report -->
+        <path d="M 800,284 H 852 Q 860,284 860,292 V 384 Q 860,392 868,392 H 920" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="788" y="340" width="64" height="16" rx="2" fill="#f7f7f1"/>
+        <text x="820" y="352" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">EVIDENCE</text>
+
+        <!-- you / CI -> TCK: the plan -->
+        <path d="M 360,464 H 652 Q 660,464 660,456 V 324" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+        <rect x="476" y="440" width="40" height="16" rx="2" fill="#f7f7f1"/>
+        <text x="496" y="452" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PLAN</text>
+
+        <!-- ============ nodes ============ -->
+        <!-- connector under test -->
+        <rect x="80" y="196" width="280" height="128" rx="6" fill="#f7f7f1"/>
+        <rect x="80" y="196" width="280" height="128" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+        <rect x="92" y="208" width="76" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+        <text x="130" y="218" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">UNDER TEST</text>
+        <text x="220" y="264" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Your connector</text>
+        <text x="220" y="286" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">EDC · any DSP 2025-1</text>
+
+        <!-- dataspace-tck (focal) -->
+        <rect x="520" y="196" width="280" height="128" rx="6" fill="#f7f7f1"/>
+        <rect x="520" y="196" width="280" height="128" rx="6" fill="#244cff" stroke="#244cff" stroke-width="1.2"/>
+        <rect x="532" y="208" width="104" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.8"/>
+        <text x="584" y="218" fill="#ffffff" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">DATASPACE-TCK</text>
+        <text x="660" y="264" fill="#ffffff" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">The other participant</text>
+        <text x="660" y="286" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">own did:web · DCP</text>
+
+        <!-- data space issuer -->
+        <rect x="920" y="96" width="240" height="96" rx="6" fill="#f7f7f1"/>
+        <rect x="920" y="96" width="240" height="96" rx="6" fill="rgba(195,174,255,0.22)" stroke="#6a4fc9" stroke-width="1"/>
+        <rect x="932" y="108" width="76" height="14" rx="2" fill="none" stroke="rgba(106,79,201,0.55)" stroke-width="0.8"/>
+        <text x="970" y="118" fill="#6a4fc9" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">DATA SPACE</text>
+        <text x="1040" y="152" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Its issuer</text>
+        <text x="1040" y="174" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">or the TCK sandbox</text>
+
+        <!-- report -->
+        <rect x="920" y="344" width="240" height="96" rx="6" fill="#f7f7f1"/>
+        <rect x="920" y="344" width="240" height="96" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1"/>
+        <rect x="932" y="356" width="56" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+        <text x="960" y="366" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">OUTPUT</text>
+        <text x="1040" y="400" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Report</text>
+        <text x="1040" y="422" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">markdown · json · junit</text>
+
+        <!-- you / CI -->
+        <rect x="80" y="420" width="280" height="88" rx="6" fill="#f7f7f1"/>
+        <rect x="80" y="420" width="280" height="88" rx="6" fill="#ffffff" stroke="#5f5f5a" stroke-width="1" stroke-dasharray="5,4"/>
+        <rect x="92" y="432" width="48" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+        <text x="116" y="442" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">INPUT</text>
+        <text x="220" y="472" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">You, or your CI</text>
+        <text x="220" y="492" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">web · cli · api</text>
+
+        <!-- ============ legend ============ -->
+        <line x1="40" y1="564" x2="1160" y2="564" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+        <text x="40" y="596" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+        <line x1="128" y1="593" x2="160" y2="593" stroke="#6a4fc9" stroke-width="1.6"/>
+        <text x="168" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Contract and identity</text>
+        <line x1="352" y1="593" x2="384" y2="593" stroke="#1f63c4" stroke-width="1.6"/>
+        <text x="392" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Data</text>
+        <rect x="464" y="586" width="20" height="14" rx="3" fill="#244cff"/>
+        <text x="492" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">dataspace-tck</text>
+        <line x1="616" y1="593" x2="648" y2="593" stroke="#5f5f5a" stroke-width="1.4"/>
+        <text x="656" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Control and results</text>
+        <text x="1160" y="597" fill="#5f5f5a" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Not affiliated with Eclipse, IDSA, DSSC or Gaia-X</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

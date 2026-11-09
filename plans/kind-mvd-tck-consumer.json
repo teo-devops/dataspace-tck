@@ -1,0 +1,46 @@
+{
+  "name": "kind-mvd · the TCK, with its own identity, as consumer of the provider",
+  "levels": [
+    "identity",
+    "consumer"
+  ],
+  "cases": [
+    "IDN:*",
+    "CON:*"
+  ],
+  "_where": "For the TCK deployed INSIDE the cluster (overlays/kind): every URL is a Service name. The server sets `tck.public` on its own.",
+  "_network": "The TCK lives in the dataspace-tck namespace and MVD names are short: they are reached as <name>.dataspace-mvd without changing the request's Host.",
+  "network": {
+    "search_domain": "dataspace-mvd"
+  },
+  "identity": {
+    "did_http": true
+  },
+  "_issuer": "Registers the TCK as a holder (what the operator does in a real data space) and requests the two credentials that the asset-envoy policies require.",
+  "issuer": {
+    "did": "did:web:issuerservice%3A10016:issuer",
+    "definitions": [
+      "membership-credential-def",
+      "manufacturer-credential-def"
+    ],
+    "registration": {
+      "url": "http://issuerservice:10013/api/admin/v1/participants/issuer/holders",
+      "oauth": {
+        "url": "http://keycloak:8080/realms/mvd/protocol/openid-connect/token",
+        "client": "admin",
+        "secret": "${TCK_ADMIN_SECRET}"
+      }
+    }
+  },
+  "provider": {
+    "dsp": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "id": "did:web:provider-identityhub%3A7083:provider"
+  },
+  "counterpart": {
+    "dataset": "asset-envoy",
+    "format": "HttpDataEnvoy-PULL"
+  },
+  "expected": {
+    "contains": "provider-backend"
+  }
+}

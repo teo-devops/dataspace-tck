@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dataspace-tck
+spec:
+  template:
+    spec:
+      # Pulls the image from ghcr. While the package is private, create this
+      # Secret by hand BEFORE the first sync (Argo-cd-Labs, docs/arquetipos.md
+      # §5); it is never declared in any repository. With a public package it
+      # is harmless and can be removed.
+      imagePullSecrets:
+        - name: ghcr-pull
+      containers:
+        - name: dstck
+          # Order matters: the domain `replacement` targets args.2.
+          args:
+            - serve
+            - -addr=:8080
+            - -public=https://tck.example.org
+            # The test data space issuer, so a company can get credentials
+            # without touching its own data space's issuer.
+            - -sandbox
+          resources:
+            requests: {cpu: 100m, memory: 64Mi}
+            limits: {memory: 512Mi}

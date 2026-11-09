@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>One binary, nothing retained</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f7f7f1; color: #000000; min-height: 100vh; display: flex;
+      align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; color: #244cff; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2.4rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1200px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">dataspace-tck · architecture</p>
+    <h1>One Go binary, zero dependencies, nothing retained</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1200 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+        <title id="architecture-title">One binary, nothing retained</title>
+        <desc id="architecture-desc">Three front-ends (CLI, web, JSON API) feed one plan and one engine that runs seven groups of cases; every request leaves through a single network guard that blocks private addresses and redacts evidence, and the report lives only in memory.</desc>
+        <defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f5f5a"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#5f5f5a"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#244cff"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#244cff"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f63c4"/></marker>
+<marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1f63c4"/></marker>
+<marker id="arrow-contract" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a4fc9"/></marker>
+<marker id="arrow-contract-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6a4fc9"/></marker>
+<marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+<marker id="arrow-ink-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#000000"/></marker>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(0,0,0,0.075)"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f7f7f1"/>
+        <rect width="100%" height="100%" fill="url(#dots)"/>
+<rect x="200" y="176" width="792" height="312" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/><rect x="216" y="180" width="240" height="12" rx="2" fill="#f7f7f1"/><text x="336.0" y="189" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">ONE PROCESS · NOTHING WRITTEN TO DISK</text>
+<path d="M 168,180 H 176 Q 184,180 184,188 V 248 Q 184,256 192,256 H 224" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 168,276 H 224" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 168,372 H 176 Q 184,372 184,364 V 304 Q 184,296 192,296 H 224" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 376,276 H 408" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 560,276 H 592" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 776,276 H 808" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 968,276 H 1032" fill="none" stroke="#244cff" stroke-width="1.6" marker-end="url(#arrow-accent)"/>
+<path d="M 484,316 V 392" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="492.0" y="346" width="80" height="16" rx="2" fill="#f7f7f1"/><text x="532" y="358" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">IN MEMORY</text>
+<rect x="40" y="152" width="128" height="56" rx="6" fill="#f7f7f1"/>
+<rect x="40" y="152" width="128" height="56" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="104.0" y="184.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">dstck run</text>
+<rect x="40" y="248" width="128" height="56" rx="6" fill="#f7f7f1"/>
+<rect x="40" y="248" width="128" height="56" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="104.0" y="280.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">dstck serve</text>
+<rect x="40" y="344" width="128" height="56" rx="6" fill="#f7f7f1"/>
+<rect x="40" y="344" width="128" height="56" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="104.0" y="376.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">JSON API</text>
+<rect x="224" y="236" width="152" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="224" y="236" width="152" height="80" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="300.0" y="260.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Plan</text>
+<text x="300.0" y="282.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">keys · aliases</text>
+<text x="300.0" y="300.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">secrets marked</text>
+<rect x="408" y="236" width="152" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="408" y="236" width="152" height="80" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="484.0" y="260.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Engine</text>
+<text x="484.0" y="282.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">ordering · deps</text>
+<text x="484.0" y="300.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">live events</text>
+<rect x="592" y="212" width="184" height="128" rx="6" fill="#f7f7f1"/>
+<rect x="592" y="212" width="184" height="128" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="604" y="224" width="60" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="634.0" y="234" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">7 GROUPS</text>
+<text x="684.0" y="258" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Cases</text>
+<text x="684.0" y="280" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">PRO IDN CON PRV</text>
+<text x="684.0" y="298" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">SBX INT DAT</text>
+<text x="684.0" y="316" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">did:web · drivers</text>
+<rect x="808" y="236" width="160" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="808" y="236" width="160" height="80" rx="6" fill="#244cff" stroke="#244cff" stroke-width="1.2"/>
+<text x="888.0" y="260.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Network guard</text>
+<text x="888.0" y="282.0" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">anti-SSRF</text>
+<text x="888.0" y="300.0" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">redacted evidence</text>
+<rect x="1032" y="236" width="136" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="1032" y="236" width="136" height="80" rx="6" fill="#ffffff" stroke="#5f5f5a" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="1100.0" y="260.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Data space</text>
+<text x="1100.0" y="282.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">connectors</text>
+<text x="1100.0" y="300.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">issuers</text>
+<rect x="408" y="392" width="152" height="72" rx="6" fill="#f7f7f1"/>
+<rect x="408" y="392" width="152" height="72" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="484.0" y="422.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Report</text>
+<text x="484.0" y="444.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">md · json · junit</text>
+<line x1="40" y1="564" x2="1160" y2="564" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+<text x="40" y="596" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<rect x="128" y="586" width="20" height="14" rx="3" fill="#244cff"/>
+<text x="168" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">The only way out</text>
+<line x1="310" y1="593" x2="342" y2="593" stroke="#000000" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="350" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Process boundary</text>
+<line x1="492" y1="593" x2="524" y2="593" stroke="#5f5f5a" stroke-width="1.6"/>
+<text x="532" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Call or result</text>
+<text x="1160" y="597" fill="#5f5f5a" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Not affiliated with Eclipse, IDSA, DSSC or Gaia-X</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

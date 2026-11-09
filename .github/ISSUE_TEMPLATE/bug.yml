@@ -1,0 +1,25 @@
+name: Bug or unexpected result
+description: A case fails, errors or skips and you think it should not.
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes: {label: TCK version, description: "`dstck version`, or the one shown in the web header", placeholder: v0.4.0}
+    validations: {required: true}
+  - type: input
+    id: connector
+    attributes: {label: Connector under test, placeholder: "EDC 1.0.0-RC4 with a custom data plane"}
+    validations: {required: true}
+  - type: input
+    id: cases
+    attributes: {label: Case IDs, placeholder: "PRV:03-01"}
+  - type: textarea
+    id: report
+    attributes:
+      label: Report excerpt
+      description: The rows and the evidence of the affected cases. The report is already redacted, but check it once more before posting.
+      render: markdown
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes: {label: What you expected and why, description: "Ideally with the specification section"}

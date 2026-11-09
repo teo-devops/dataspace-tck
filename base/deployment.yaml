@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dataspace-tck
+  labels: {app: dataspace-tck}
+spec:
+  # A single replica: identities live in the process memory, and a callback
+  # landing on another replica would not find its DID. There is no HPA, so
+  # declaring it does not fight Argo CD's selfHeal.
+  replicas: 1
+  # Recreate, not RollingUpdate: for the same reason there can never be two
+  # pods at once, not even during a rollout. The price is a few seconds of
+  # downtime on upgrade.
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: dataspace-tck}
+  template:
+    metadata:
+      labels: {app: dataspace-tck}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: dstck
+          # Each overlay pins the tag with `images:`. Never `latest`.
+          image: ghcr.io/teo-devops/dataspace-tck
+          # Each overlay declares the COMPLETE args list: it is a list of
+          # strings and Kustomize replaces it whole, no index-based patches.
+          args:
+            - serve
+            - -addr=:8080
+          ports:
+            - {containerPort: 8080, name: http}
+          readinessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: {cpu: 50m, memory: 32Mi}
+            limits: {memory: 256Mi}
+          securityContext:
+            readOnlyRootFilesystem: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: [ALL]}

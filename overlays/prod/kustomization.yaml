@@ -1,0 +1,43 @@
+# The TCK as a public service, managed by Argo CD. This is the `path` its
+# Application reads in Argo-cd-Labs: nothing here is applied by hand.
+#
+#   - No -private-network: the anti-SSRF guard rejects private addresses.
+#   - Proof of DID control REQUIRED (no -no-control).
+#   - did:web over https, with TLS on the Gateway and a cert-manager certificate.
+#
+# The domain is changed in ONE place: the hostname of the `https` listener in
+# gateway.yaml. The `replacements` copy it everywhere else (http listener,
+# routes and -public). Target prerequisites: README.md in this directory.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+# Argo CD creates the namespace (CreateNamespace=true): it is not declared here.
+namespace: dataspace-tck
+resources:
+  - ../../base
+  - gateway.yaml
+  - httproute.yaml
+images:
+  - name: ghcr.io/teo-devops/dataspace-tck
+    # Fixed semver tag. Upgrading is a one-line PR here.
+    newTag: v0.4.0
+patches:
+  - path: public-service.yaml
+replacements:
+  - source:
+      kind: Gateway
+      name: dataspace-tck
+      fieldPath: spec.listeners.[name=https].hostname
+    targets:
+      - select: {kind: Gateway, name: dataspace-tck}
+        fieldPaths:
+          - spec.listeners.[name=http].hostname
+      - select: {kind: HTTPRoute}
+        fieldPaths:
+          - spec.hostnames.0
+      # -public=https://<domain>: what follows `//` is replaced.
+      - select: {kind: Deployment, name: dataspace-tck}
+        fieldPaths:
+          - spec.template.spec.containers.[name=dstck].args.2
+        options:
+          delimiter: "//"
+          index: 1

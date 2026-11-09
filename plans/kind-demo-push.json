@@ -1,0 +1,31 @@
+{
+  "name": "demo · provider → consumer · Bento PUSH",
+  "levels": [
+    "protocol",
+    "interop"
+  ],
+  "_where": "For the TCK deployed with overlays/kind-demo. TCK_API_KEY: the consumer-management-key Secret. TCK_ADMIN_KEY: base64(admin).<issuer-admin-key secret>.",
+  "network": {
+    "search_domain": "dataspace-demo"
+  },
+  "provider": {
+    "dsp": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "dsp_tck": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "id": "did:web:provider-identityhub%3A7083:provider"
+  },
+  "consumer": {
+    "driver": "edc-mgmt-v4",
+    "management": "http://consumer-controlplane:8081/api/management",
+    "headers": {
+      "X-Api-Key": "${TCK_API_KEY}"
+    }
+  },
+  "transfer": {
+    "dataset": "asset-bento-push",
+    "type": "HttpBento-PUSH"
+  },
+  "wait": {
+    "attempts": 30,
+    "ms": 2000
+  }
+}

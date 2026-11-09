@@ -1,0 +1,6 @@
+/dist/
+/dstck
+.idea/
+*.local.json
+__pycache__/
+.vscode/

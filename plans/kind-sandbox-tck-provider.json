@@ -1,0 +1,50 @@
+{
+  "name": "kind · sandbox mode: TCK provider and MVD consumer, trusting ONLY the sandbox issuer",
+  "levels": [
+    "identity",
+    "provider"
+  ],
+  "cases": [
+    "IDN:*",
+    "PRV:*"
+  ],
+  "_where": "For the TCK deployed INSIDE the cluster (overlays/kind): every URL is a Service name. The server sets `tck.public` on its own.",
+  "identity": {
+    "did_http": true
+  },
+  "_network": "The TCK lives in the dataspace-tck namespace and MVD names are short: they are reached as <name>.dataspace-mvd without changing the request's Host.",
+  "network": {
+    "search_domain": "dataspace-mvd"
+  },
+  "_issuer": "The TCK gets its credentials from the sandbox (no registration: the sandbox issues to whoever proves its DID). Requires the consumer to trust the sandbox issuer and hold its credentials (SBX:01-01).",
+  "issuer": {
+    "did": "sandbox"
+  },
+  "_consumer": "The connector under test: the TCK gives it orders through its Management API (required).",
+  "consumer": {
+    "id": "did:web:consumer-identityhub%3A7083:consumer",
+    "driver": "edc-mgmt-v4",
+    "management": "http://consumer-controlplane:8081/api/mgmt",
+    "headers": {
+      "X-Api-Key": "${TCK_API_KEY}"
+    }
+  },
+  "_tck_provider": "What the TCK requires from the consumer and what it offers. The format must be one the consumer has a data plane for.",
+  "tck_provider": {
+    "requires": [
+      "MembershipCredential"
+    ],
+    "issuers": [
+      "sandbox"
+    ],
+    "formats": [
+      "HttpDataEnvoy-PULL"
+    ],
+    "bytes": 1048576
+  },
+  "_transfer": "Where the TCK reads the data from on the consumer's side: its EDR and its proxy on Envoy Gateway.",
+  "transfer": {
+    "edr": "http://consumer-dps-envoy:8080/api/signaling/v1/dataflows/{tp}/edr",
+    "data": "http://mvd-envoy.envoy-gateway-system/mvd/consumer/envoy/{tp}"
+  }
+}

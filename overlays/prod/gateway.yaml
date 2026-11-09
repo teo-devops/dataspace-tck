@@ -1,0 +1,36 @@
+# The workload's own Gateway, like dsgen's MVPs: it only admits routes from its
+# namespace. The GatewayClass, the controller and the ClusterIssuer belong to
+# the platform, not to this repo.
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: dataspace-tck
+  annotations:
+    # cert-manager (with Gateway API enabled) issues the https listener's
+    # certificate into the `certificateRefs` Secret. The issuer name depends on
+    # the target cluster: change it if its ClusterIssuer is named differently.
+    cert-manager.io/cluster-issuer: letsencrypt
+spec:
+  gatewayClassName: traefik
+  listeners:
+    # Ports = Traefik entrypoints (web 8000, websecure 8443 in its chart), not
+    # the ones clients see: those come from Traefik's Service/LoadBalancer.
+    - name: http
+      protocol: HTTP
+      port: 8000
+      hostname: copied-from-https-listener
+      allowedRoutes:
+        namespaces: {from: Same}
+    - name: https
+      protocol: HTTPS
+      port: 8443
+      # THE SERVICE DOMAIN. This is the only place it is written: it is also the
+      # TCK's did:web (did:web:<domain>). While it is example.org the CI job
+      # `prod-ready` fails and the workload is not registered in Argo CD.
+      hostname: tck.example.org
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: dataspace-tck-tls
+      allowedRoutes:
+        namespaces: {from: Same}

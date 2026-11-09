@@ -1,0 +1,28 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dataspace-tck
+spec:
+  template:
+    spec:
+      containers:
+        - name: dstck
+          # Loaded with `kind load`, there is no registry.
+          imagePullPolicy: Never
+          args:
+            - serve
+            - -addr=:8080
+            # The URL its did:web is announced with. It must be the one the
+            # connectors resolve, not the port-forward one.
+            - -public=http://dataspace-tck.dataspace-tck.svc:8080
+            # Connectors have private IPs inside the cluster: only in your own
+            # deployment, never on the public service.
+            - -private-network
+            # Lab: the test data space issuer, no proof of DID control (MVD DIDs
+            # cannot be signed from outside), did:web over http and short names
+            # from the MVD namespace. The public service (overlays/prod) runs
+            # with https and WITH proof of control.
+            - -sandbox
+            - -no-control
+            - -did-http
+            - -search-domain=dataspace-mvd

@@ -1,0 +1,36 @@
+{
+  "name": "kind-mvd · cluster · provider → consumer · Bento PUSH",
+  "levels": [
+    "protocol",
+    "interop",
+    "integrity"
+  ],
+  "_where": "For the TCK deployed INSIDE the cluster (overlays/kind): every URL is a Service name. For `dstck run` from your machine, use kind-mvd.json.",
+  "network": {
+    "search_domain": "dataspace-mvd"
+  },
+  "_data": "In PUSH between connectors the data goes to the consumer's sink and the TCK cannot see it: the DAT cases are skipped and INT:03-01 only checks the state. To see the data, use plans/kind-mvd-tck-consumer-push.json, or the consumer-sink log.",
+  "provider": {
+    "dsp": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "dsp_tck": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "id": "did:web:provider-identityhub%3A7083:provider"
+  },
+  "consumer": {
+    "driver": "edc-mgmt-v4",
+    "management": "http://consumer-controlplane:8081/api/mgmt",
+    "headers": {
+      "X-Api-Key": "${TCK_API_KEY}"
+    }
+  },
+  "transfer": {
+    "dataset": "asset-push",
+    "type": "HttpDataBento-PUSH"
+  },
+  "expected": {
+    "contains": "provider-backend"
+  },
+  "wait": {
+    "attempts": 30,
+    "ms": 2000
+  }
+}

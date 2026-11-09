@@ -1,0 +1,16 @@
+{
+  "name": "kind · the consumer's IdentityHub obtains credentials from the sandbox",
+  "levels": [
+    "identity"
+  ],
+  "cases": [
+    "SBX:*"
+  ],
+  "_participant": "Guided case: the TCK waits for that IdentityHub to request the credentials from the sandbox issuer (through its Identity API).",
+  "participant": {
+    "did": "did:web:consumer-identityhub%3A7083:consumer"
+  },
+  "guided": {
+    "wait_s": 120
+  }
+}

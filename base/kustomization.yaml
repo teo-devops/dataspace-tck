@@ -1,0 +1,12 @@
+# What every Kubernetes deployment of the TCK shares. No Namespace, Role or
+# RoleBinding: in production Argo CD creates the namespace and the AppProject
+# rejects the workload's own RBAC.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+labels:
+  - pairs:
+      app.kubernetes.io/name: dataspace-tck
+      app.kubernetes.io/part-of: dataspace
+resources:
+  - deployment.yaml
+  - service.yaml

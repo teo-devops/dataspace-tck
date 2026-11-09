@@ -1,0 +1,9 @@
+dataspace-tck
+Copyright 2026 Mateo Gil
+
+Not affiliated with or endorsed by the Eclipse Foundation, IDSA, DSSC or Gaia-X.
+It is not an official TCK of any specification.
+
+It implements the Dataspace Protocol and Decentralized Claims Protocol
+specifications (Eclipse Foundation, Apache-2.0). The GROUP:NN-NN case identifier
+grammar follows that of the eclipse-dataspacetck TCKs (Apache-2.0).

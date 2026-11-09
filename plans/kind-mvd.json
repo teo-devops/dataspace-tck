@@ -1,0 +1,35 @@
+{
+  "name": "kind-mvd · provider → consumer · Envoy PULL",
+  "levels": [
+    "protocol",
+    "interop",
+    "integrity"
+  ],
+  "_provider": "The DSP URL is the one the CONSUMER sees (a Service name inside the cluster): its control plane uses it, not the TCK. For the protocol cases the TCK has to reach it itself; in KinD, with a port-forward: kubectl -n dataspace-mvd port-forward svc/provider-controlplane 18082:8082",
+  "provider": {
+    "dsp": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "dsp_tck": "http://127.0.0.1:18082/api/dsp/2025-1",
+    "id": "did:web:provider-identityhub%3A7083:provider"
+  },
+  "consumer": {
+    "driver": "edc-mgmt-v4",
+    "management": "http://127.0.0.1/mvd/consumer/cp/api/mgmt",
+    "headers": {
+      "X-Api-Key": "${TCK_API_KEY}"
+    }
+  },
+  "_transfer": "edr: the consumer's dps-envoy adapter (kubectl -n dataspace-mvd port-forward svc/consumer-dps-envoy 18000:8080). data: the route it publishes on Envoy Gateway.",
+  "transfer": {
+    "dataset": "asset-envoy",
+    "type": "HttpDataEnvoy-PULL",
+    "edr": "http://127.0.0.1:18000/api/signaling/v1/dataflows/{tp}/edr",
+    "data": "http://127.0.0.1:8081/mvd/consumer/envoy/{tp}"
+  },
+  "expected": {
+    "contains": "provider-backend"
+  },
+  "wait": {
+    "attempts": 30,
+    "ms": 2000
+  }
+}

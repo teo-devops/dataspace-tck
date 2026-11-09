@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GitOps deployment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f7f7f1; color: #000000; min-height: 100vh; display: flex;
+      align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; color: #244cff; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2.4rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1200px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">dataspace-tck · deployment</p>
+    <h1>Production-ready with GitOps: Kubernetes, Gateway API and Argo CD</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1200 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="gitops-title gitops-desc">
+        <title id="gitops-title">GitOps deployment</title>
+        <desc id="gitops-desc">CI builds a versioned image from the dataspace-tck repository; Argo CD reads overlays/prod and the AppProject and Application from the GitOps control plane and is the only one that writes to the cluster, where a Gateway with a cert-manager certificate routes connectors over https to a single TCK pod.</desc>
+        <defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f5f5a"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#5f5f5a"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#244cff"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#244cff"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f63c4"/></marker>
+<marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1f63c4"/></marker>
+<marker id="arrow-contract" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a4fc9"/></marker>
+<marker id="arrow-contract-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6a4fc9"/></marker>
+<marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+<marker id="arrow-ink-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#000000"/></marker>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(0,0,0,0.075)"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f7f7f1"/>
+        <rect width="100%" height="100%" fill="url(#dots)"/>
+<rect x="560" y="96" width="456" height="432" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/><rect x="576" y="100" width="124" height="12" rx="2" fill="#f7f7f1"/><text x="638.0" y="109" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">KUBERNETES CLUSTER</text>
+<path d="M 272,180 H 342" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 156,224 V 344 Q 156,352 164,352 H 582" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="344.0" y="358" width="48" height="16" rx="2" fill="#f7f7f1"/><text x="368" y="370" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READS</text>
+<path d="M 272,468 H 540 Q 548,468 548,460 V 408 Q 548,400 556,400 H 582" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<rect x="346.0" y="446" width="116" height="16" rx="2" fill="#f7f7f1"/><text x="404" y="458" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">APP + PROJECT</text>
+<path d="M 760,376 H 814" fill="none" stroke="#000000" stroke-width="1.6" marker-end="url(#arrow-ink)"/>
+<rect x="768.0" y="346" width="40" height="16" rx="2" fill="#f7f7f1"/><text x="788" y="358" fill="#000000" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SYNC</text>
+<path d="M 1032,184 H 986" fill="none" stroke="#1f63c4" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+<path d="M 900,232 V 326" fill="none" stroke="#1f63c4" stroke-width="1.4" marker-end="url(#arrow-link)"/>
+<rect x="912.0" y="272" width="48" height="16" rx="2" fill="#f7f7f1"/><text x="936" y="284" fill="#1f63c4" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+<rect x="40" y="136" width="232" height="88" rx="6" fill="#f7f7f1"/>
+<rect x="40" y="136" width="232" height="88" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="52" y="148" width="28" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="66.0" y="158" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">GIT</text>
+<text x="156.0" y="182" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">dataspace-tck repo</text>
+<text x="156.0" y="204" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">overlays/prod</text>
+<rect x="344" y="136" width="192" height="88" rx="6" fill="#f7f7f1"/>
+<rect x="344" y="136" width="192" height="88" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="356" y="148" width="60" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="386.0" y="158" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">REGISTRY</text>
+<text x="440.0" y="182" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">ghcr.io image</text>
+<text x="440.0" y="204" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">built by CI on a tag</text>
+<rect x="40" y="424" width="232" height="88" rx="6" fill="#f7f7f1"/>
+<rect x="40" y="424" width="232" height="88" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="52" y="436" width="28" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="66.0" y="446" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">GIT</text>
+<text x="156.0" y="470" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">GitOps control plane</text>
+<text x="156.0" y="492" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">AppProject · Application</text>
+<rect x="584" y="328" width="176" height="96" rx="6" fill="#f7f7f1"/>
+<rect x="584" y="328" width="176" height="96" rx="6" fill="#1d1f21" stroke="#1d1f21" stroke-width="1.2"/>
+<text x="672.0" y="360.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Argo CD</text>
+<text x="672.0" y="382.0" fill="#c9c9c9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">selfHeal on</text>
+<text x="672.0" y="400.0" fill="#c9c9c9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">prune off</text>
+<rect x="816" y="136" width="168" height="96" rx="6" fill="#f7f7f1"/>
+<rect x="816" y="136" width="168" height="96" rx="6" fill="rgba(106,168,255,0.16)" stroke="#1f63c4" stroke-width="1.2"/>
+<rect x="828" y="148" width="76" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="866.0" y="158" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">GATEWAY API</text>
+<text x="900.0" y="182.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Gateway</text>
+<text x="900.0" y="204.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TLS · cert-manager</text>
+<rect x="816" y="328" width="168" height="96" rx="6" fill="#f7f7f1"/>
+<rect x="816" y="328" width="168" height="96" rx="6" fill="#244cff" stroke="#244cff" stroke-width="1.2"/>
+<rect x="828" y="340" width="28" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.8"/>
+<text x="842.0" y="350" fill="#ffffff" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">POD</text>
+<text x="900.0" y="374" fill="#ffffff" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">dataspace-tck</text>
+<text x="900.0" y="396" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">1 replica</text>
+<text x="900.0" y="414" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Recreate</text>
+<rect x="1032" y="136" width="136" height="96" rx="6" fill="#f7f7f1"/>
+<rect x="1032" y="136" width="136" height="96" rx="6" fill="#ffffff" stroke="#5f5f5a" stroke-width="1.2" stroke-dasharray="5,4"/>
+<text x="1100.0" y="168.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Connectors</text>
+<text x="1100.0" y="190.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">did:web</text>
+<text x="1100.0" y="208.0" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">over https</text>
+<line x1="40" y1="564" x2="1160" y2="564" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+<text x="40" y="596" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<line x1="128" y1="593" x2="160" y2="593" stroke="#000000" stroke-width="1.6"/>
+<text x="168" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Only Argo CD writes</text>
+<line x1="329" y1="593" x2="361" y2="593" stroke="#1f63c4" stroke-width="1.6"/>
+<text x="369" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Public traffic</text>
+<line x1="498" y1="593" x2="530" y2="593" stroke="#5f5f5a" stroke-width="1.6"/>
+<text x="538" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Read or build</text>
+<text x="1160" y="597" fill="#5f5f5a" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Not affiliated with Eclipse, IDSA, DSSC or Gaia-X</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

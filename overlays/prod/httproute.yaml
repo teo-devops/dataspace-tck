@@ -1,0 +1,43 @@
+# https -> the TCK. Headers match the Caddyfile in deploy/compose.
+# Run notices travel over SSE: Traefik does not buffer responses.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dataspace-tck
+spec:
+  parentRefs:
+    - name: dataspace-tck
+      sectionName: https
+  hostnames:
+    - copied-from-https-listener
+  rules:
+    - backendRefs:
+        - name: dataspace-tck
+          port: 8080
+      filters:
+        - type: ResponseHeaderModifier
+          responseHeaderModifier:
+            set:
+              - {name: Strict-Transport-Security, value: max-age=31536000}
+              - {name: X-Content-Type-Options, value: nosniff}
+              - {name: Referrer-Policy, value: same-origin}
+            remove:
+              - Server
+---
+# http -> https. did:web only resolves over https.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: dataspace-tck-redireccion
+spec:
+  parentRefs:
+    - name: dataspace-tck
+      sectionName: http
+  hostnames:
+    - copied-from-https-listener
+  rules:
+    - filters:
+        - type: RequestRedirect
+          requestRedirect:
+            scheme: https
+            statusCode: 301

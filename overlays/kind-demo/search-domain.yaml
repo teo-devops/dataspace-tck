@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dataspace-tck
+spec:
+  template:
+    spec:
+      containers:
+        - name: dstck
+          args:
+            - serve
+            - -addr=:8080
+            - -public=http://dataspace-tck.dataspace-tck.svc:8080
+            - -private-network
+            - -sandbox
+            - -no-control
+            - -did-http
+            - -search-domain=dataspace-demo

@@ -1,0 +1,31 @@
+# The online service: a TLS proxy in front, and the binary with no host port.
+#   cp .env.example .env   # with your domain
+#   docker compose up -d --build
+# No -private-network: the guard rejects private addresses, so a visitor cannot
+# use the service to probe the network it runs on.
+name: dataspace-tck
+
+services:
+  proxy:
+    image: caddy:2.10-alpine
+    environment:
+      TCK_DOMAIN: ${TCK_DOMAIN:?}
+    ports:
+      - "${TCK_BIND:-0.0.0.0}:${TCK_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+    depends_on: [tck]
+    restart: unless-stopped
+
+  tck:
+    build: {context: ../..}
+    # With the port in the URL if it is not 443: the did:web includes it.
+    command: [serve, -addr, ":8080", -public, "https://${TCK_DOMAIN:?}${TCK_PUBLIC_PORT:-}", -sandbox]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+
+volumes:
+  caddy-data: {}

@@ -1,0 +1,13 @@
+# The TCK against dsgen's `demo` MVP: like overlays/kind, with its search domain.
+#
+#   docker tag ghcr.io/teo-devops/dataspace-tck:v0.4.0 dataspace-tck:dev
+#   kind load docker-image dataspace-tck:dev --name demo
+#   kubectl --context kind-demo apply -k overlays/kind-demo
+#
+# Remove it: kubectl --context kind-demo delete -k overlays/kind-demo
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../kind
+patches:
+  - path: search-domain.yaml

@@ -1,0 +1,41 @@
+{
+  "name": "demo · the TCK as consumer of the provider · Envoy PULL",
+  "levels": [
+    "identity",
+    "consumer"
+  ],
+  "cases": [
+    "IDN:*",
+    "CON:*"
+  ],
+  "_where": "For the TCK deployed with overlays/kind-demo. TCK_API_KEY: the consumer-management-key Secret. TCK_ADMIN_KEY: base64(admin).<issuer-admin-key secret>. Needs issuer.autoAttest in the MVP spec.",
+  "network": {
+    "search_domain": "dataspace-demo"
+  },
+  "identity": {
+    "did_http": true
+  },
+  "issuer": {
+    "did": "did:web:issuerservice%3A10016:issuer",
+    "definitions": [
+      "membership-credential-def"
+    ],
+    "registration": {
+      "url": "http://issuerservice:10013/api/admin/v1/participants/issuer/holders",
+      "headers": {
+        "X-Api-Key": "${TCK_ADMIN_KEY}"
+      }
+    }
+  },
+  "provider": {
+    "dsp": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "id": "did:web:provider-identityhub%3A7083:provider"
+  },
+  "counterpart": {
+    "dataset": "asset-envoy-pull",
+    "format": "HttpEnvoy-PULL"
+  },
+  "expected": {
+    "contains": "items"
+  }
+}

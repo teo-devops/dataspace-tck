@@ -1,0 +1,25 @@
+# The TCK as a lab service inside a KinD cluster, in its own namespace.
+#
+# Inside the cluster its did:web resolves through Service DNS, and the issuer
+# and the provider reach it back without opening any port on your machine.
+#
+#   docker build -t dataspace-tck:dev .
+#   kind load docker-image dataspace-tck:dev --name mvd
+#   kubectl apply -k overlays/kind
+#   kubectl -n dataspace-tck port-forward svc/dataspace-tck 18090:8080
+#
+# Remove it: kubectl delete -k overlays/kind
+#
+# Lab only: it declares its Namespace because there is no Argo CD here to create it.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dataspace-tck
+resources:
+  - namespace.yaml
+  - ../../base
+images:
+  - name: ghcr.io/teo-devops/dataspace-tck
+    newName: dataspace-tck
+    newTag: dev
+patches:
+  - path: lab.yaml

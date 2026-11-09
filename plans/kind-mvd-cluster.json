@@ -1,0 +1,37 @@
+{
+  "name": "kind-mvd · cluster · provider → consumer · Envoy PULL",
+  "levels": [
+    "protocol",
+    "interop",
+    "integrity"
+  ],
+  "_where": "For the TCK deployed INSIDE the cluster (overlays/kind): every URL is a Service name. For `dstck run` from your machine, use kind-mvd.json.",
+  "network": {
+    "search_domain": "dataspace-mvd"
+  },
+  "provider": {
+    "dsp": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "dsp_tck": "http://provider-controlplane:8082/api/dsp/2025-1",
+    "id": "did:web:provider-identityhub%3A7083:provider"
+  },
+  "consumer": {
+    "driver": "edc-mgmt-v4",
+    "management": "http://consumer-controlplane:8081/api/mgmt",
+    "headers": {
+      "X-Api-Key": "${TCK_API_KEY}"
+    }
+  },
+  "transfer": {
+    "dataset": "asset-envoy",
+    "type": "HttpDataEnvoy-PULL",
+    "edr": "http://consumer-dps-envoy:8080/api/signaling/v1/dataflows/{tp}/edr",
+    "data": "http://mvd-envoy.envoy-gateway-system/mvd/consumer/envoy/{tp}"
+  },
+  "expected": {
+    "contains": "provider-backend"
+  },
+  "wait": {
+    "attempts": 30,
+    "ms": 2000
+  }
+}

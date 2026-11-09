@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1200" height="632" viewBox="0 0 1200 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="consumer-title consumer-desc" id="d-04-consumer-root">
+        <title id="consumer-title">The TCK as consumer</title>
+        <desc id="consumer-desc">The TCK negotiates a contract with the provider&#x27;s control plane up to FINALIZED, requests a transfer and receives an EDR, downloads the data from the provider&#x27;s data plane with the token and verifies its size and SHA-256, then terminates the transfer and checks that the same token no longer opens the data.</desc>
+        <defs>
+      <style>@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@400;500;600&amp;family=Geist+Mono:wght@400;500;600&amp;family=Noto+Serif:ital@0;1&amp;family=Noto+Sans+KR:wght@400;500;600&amp;family=Noto+Serif+KR:wght@400&amp;family=Noto+Sans+TC:wght@400;500;600&amp;family=Noto+Serif+TC:wght@400&amp;display=swap');
+      #d-04-consumer-root { font-family: 'Geist', system-ui, sans-serif; color: #000000; }
+      #d-04-consumer-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-04-consumer-root .diagram-container { overflow-x: visible; }
+}</style>
+<marker id="d-04-consumer-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f5f5a"/></marker>
+<marker id="d-04-consumer-arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#5f5f5a"/></marker>
+<marker id="d-04-consumer-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#244cff"/></marker>
+<marker id="d-04-consumer-arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#244cff"/></marker>
+<marker id="d-04-consumer-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f63c4"/></marker>
+<marker id="d-04-consumer-arrow-link-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1f63c4"/></marker>
+<marker id="d-04-consumer-arrow-contract" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a4fc9"/></marker>
+<marker id="d-04-consumer-arrow-contract-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6a4fc9"/></marker>
+<marker id="d-04-consumer-arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+<marker id="d-04-consumer-arrow-ink-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#000000"/></marker>
+<pattern id="d-04-consumer-dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="#000000" fill-opacity="0.075"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f7f7f1"/>
+        <rect width="100%" height="100%" fill="url(#d-04-consumer-dots)"/>
+<line x1="200" y1="96" x2="200" y2="532" stroke="#000000" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<line x1="640" y1="96" x2="640" y2="532" stroke="#000000" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<line x1="1000" y1="96" x2="1000" y2="532" stroke="#000000" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.20"/>
+<text x="40" y="124" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">NEGOTIATE</text><text x="40" y="136" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CON:02-01</text>
+<path d="M 200,132 H 638" fill="none" stroke="#6a4fc9" stroke-width="1.4" marker-end="url(#d-04-consumer-arrow-contract)"/><rect x="368.0" y="110" width="104" height="16" rx="2" fill="#f7f7f1"/><text x="420.0" y="122" fill="#6a4fc9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">CONTRACT REQ</text>
+<path d="M 640,168 H 202" fill="none" stroke="#6a4fc9" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d-04-consumer-arrow-contract)"/><rect x="380.0" y="146" width="80" height="16" rx="2" fill="#f7f7f1"/><text x="420.0" y="158" fill="#6a4fc9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">AGREEMENT</text>
+<path d="M 200,204 H 638" fill="none" stroke="#6a4fc9" stroke-width="1.4" marker-end="url(#d-04-consumer-arrow-contract)"/><rect x="392.0" y="182" width="56" height="16" rx="2" fill="#f7f7f1"/><text x="420.0" y="194" fill="#6a4fc9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">VERIFY</text>
+<path d="M 640,240 H 202" fill="none" stroke="#6a4fc9" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d-04-consumer-arrow-contract)"/><rect x="380.0" y="218" width="80" height="16" rx="2" fill="#f7f7f1"/><text x="420.0" y="230" fill="#6a4fc9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">FINALIZED</text>
+<line x1="40" y1="256" x2="1160" y2="256" stroke="#000000" stroke-width="0.8" stroke-dasharray="4,3" stroke-opacity="0.10"/>
+<text x="40" y="272" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">TRANSFER</text><text x="40" y="284" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CON:03-01</text>
+<path d="M 200,284 H 638" fill="none" stroke="#1f63c4" stroke-width="1.4" marker-end="url(#d-04-consumer-arrow-link)"/><rect x="368.0" y="262" width="104" height="16" rx="2" fill="#f7f7f1"/><text x="420.0" y="274" fill="#1f63c4" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TRANSFER REQ</text>
+<path d="M 640,320 H 202" fill="none" stroke="#1f63c4" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d-04-consumer-arrow-link)"/><rect x="372.0" y="298" width="96" height="16" rx="2" fill="#f7f7f1"/><text x="420.0" y="310" fill="#1f63c4" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">START · EDR</text>
+<line x1="40" y1="336" x2="1160" y2="336" stroke="#000000" stroke-width="0.8" stroke-dasharray="4,3" stroke-opacity="0.10"/>
+<text x="40" y="352" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">DATA</text><text x="40" y="364" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CON:03-02</text>
+<path d="M 200,364 H 998" fill="none" stroke="#1f63c4" stroke-width="1.4" marker-end="url(#d-04-consumer-arrow-link)"/><rect x="776.0" y="342" width="88" height="16" rx="2" fill="#f7f7f1"/><text x="820" y="354" fill="#1f63c4" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">WITH TOKEN</text>
+<path d="M 1000,400 H 202" fill="none" stroke="#244cff" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d-04-consumer-arrow-accent)"/><rect x="758.0" y="378" width="124" height="16" rx="2" fill="#f7f7f1"/><text x="820" y="390" fill="#244cff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">DATA · SHA-256</text>
+<line x1="40" y1="416" x2="1160" y2="416" stroke="#000000" stroke-width="0.8" stroke-dasharray="4,3" stroke-opacity="0.10"/>
+<text x="40" y="432" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">TERMINATE</text><text x="40" y="444" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">CON:03-03</text>
+<path d="M 200,444 H 638" fill="none" stroke="#6a4fc9" stroke-width="1.4" marker-end="url(#d-04-consumer-arrow-contract)"/><rect x="380.0" y="422" width="80" height="16" rx="2" fill="#f7f7f1"/><text x="420.0" y="434" fill="#6a4fc9" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">TERMINATE</text>
+<path d="M 200,480 H 998" fill="none" stroke="#1f63c4" stroke-width="1.4" marker-end="url(#d-04-consumer-arrow-link)"/><rect x="776.0" y="458" width="88" height="16" rx="2" fill="#f7f7f1"/><text x="820" y="470" fill="#1f63c4" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SAME TOKEN</text>
+<path d="M 1000,516 H 202" fill="none" stroke="#5f5f5a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d-04-consumer-arrow)"/><rect x="788.0" y="494" width="64" height="16" rx="2" fill="#f7f7f1"/><text x="820" y="506" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">REFUSED</text>
+<rect x="100" y="40" width="200" height="56" rx="6" fill="#f7f7f1"/>
+<rect x="100" y="40" width="200" height="56" rx="6" fill="#244cff" stroke="#244cff" stroke-width="1.2"/>
+<text x="200.0" y="72.0" fill="#ffffff" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">dataspace-tck</text>
+<rect x="520" y="40" width="240" height="56" rx="6" fill="#f7f7f1"/>
+<rect x="520" y="40" width="240" height="56" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<text x="640.0" y="72.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Provider control plane</text>
+<rect x="880" y="40" width="240" height="56" rx="6" fill="#f7f7f1"/>
+<rect x="880" y="40" width="240" height="56" rx="6" fill="#6aa8ff" stroke="#1f63c4" stroke-width="1.2" fill-opacity="0.16"/>
+<text x="1000.0" y="72.0" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Provider data plane</text>
+<line x1="40" y1="564" x2="1160" y2="564" stroke="#000000" stroke-width="0.8" stroke-opacity="0.12"/>
+<text x="40" y="596" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<line x1="128" y1="593" x2="160" y2="593" stroke="#6a4fc9" stroke-width="1.6"/>
+<text x="168" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Contract (DSP)</text>
+<line x1="297" y1="593" x2="329" y2="593" stroke="#1f63c4" stroke-width="1.6"/>
+<text x="337" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Transfer and data</text>
+<line x1="485" y1="593" x2="517" y2="593" stroke="#5f5f5a" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="525" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Reply or callback</text>
+<line x1="673" y1="593" x2="705" y2="593" stroke="#244cff" stroke-width="1.6" stroke-dasharray="5,4"/>
+<text x="713" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Data verified</text>
+<text x="1160" y="597" fill="#5f5f5a" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Not affiliated with Eclipse, IDSA, DSSC or Gaia-X</text>
+      </svg>
