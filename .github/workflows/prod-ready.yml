@@ -1,0 +1,16 @@
+name: prod-ready
+# Fails while overlays/prod still uses the example domain. It is not required
+# and does not run on main: it runs on PRs that touch the prod overlay and on
+# demand. The Argo CD registration is not merged until it is green.
+on:
+  pull_request:
+    paths:
+      - 'overlays/prod/**'
+      - 'scripts/check-manifests.sh'
+  workflow_dispatch:
+jobs:
+  prod-ready:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/check-manifests.sh --domain

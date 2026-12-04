@@ -30,8 +30,9 @@ It is written in **one place**: the `hostname` of the `https` listener in
 listener, the routes and `-public`. It is also the TCK's identity:
 `did:web:<domain>`. Changing it changes the DID connectors know it by.
 
-While it is `tck.example.org`, the CI job `prod-ready` fails and the Argo CD
-registration is not merged.
+While it is `tck.example.org`, the CI check `prod-ready` fails and the Argo CD
+registration is not merged. It runs on pull requests that touch this overlay, and
+on demand from the Actions tab (`prod-ready` workflow); it does not run on `main`.
 
 ## Target prerequisites
 
