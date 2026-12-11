@@ -126,6 +126,8 @@ body.compacta .servicio{margin-top:16px}
 .pie-in{max-width:1080px;margin:0 auto;padding:22px 0 40px;border-top:1px solid var(--raya)}
 .firma{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
 .nombre{font-size:15px;font-weight:500;color:var(--tinta)}
+.perfil{margin-left:6px;font:500 13px var(--mono);color:var(--acento);text-decoration:none}
+.perfil:hover{text-decoration:underline}
 .enlaces{display:flex;gap:6px 22px;flex-wrap:wrap}
 .enlaces a{display:inline-flex;align-items:center;gap:7px;font:500 14px var(--rotulo);color:var(--tinta-2);text-decoration:none}
 .enlaces a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
