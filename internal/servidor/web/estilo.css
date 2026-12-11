@@ -46,6 +46,7 @@ a{color:var(--tck);text-underline-offset:3px}
 .msg{color:var(--tinta-2);max-width:72ch}
 .tenue{color:var(--tinta-3);font-size:12px}
 .error{color:var(--falla);white-space:pre-wrap;margin-top:10px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 svg.ic{width:14px;height:14px;flex:none;vertical-align:-2px}
 
 /* ---------------------------------------------------------------- cabecera:
@@ -83,15 +84,19 @@ svg.ic{width:14px;height:14px;flex:none;vertical-align:-2px}
 .dato dd{margin:0;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dato.si dd{color:var(--pasa)}.dato.aviso dd{color:var(--omitido)}.dato.mal dd{color:var(--falla)}
 
-/* ---------------------------------------------------------------- pie */
-.pie{border-top:1px solid var(--raya)}
-.pie-in{max-width:1080px;margin:0 auto;padding:20px 16px 36px;display:grid;grid-template-columns:auto 1fr;gap:6px 40px;font-size:13px;color:var(--tinta-2)}
-.pie a{color:var(--tinta);font-weight:600;text-decoration-color:var(--raya-2)}
-.pie a:hover{text-decoration-color:currentColor}
-.autor a{margin-left:12px}
-.proyecto{justify-self:end;text-align:right}
-.aviso-legal{grid-column:1/-1;font-size:12px;color:var(--tinta-3)}
-@media (max-width:640px){.pie-in{grid-template-columns:1fr}.proyecto{justify-self:start;text-align:left}}
+/* ---------------------------------------------------------------- pie:
+   the page closes with the same wire it opens with, small */
+.pie-in{max-width:1080px;margin:0 auto;padding:8px 16px 40px}
+.cierre{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin-bottom:18px}
+.cierre i{width:9px;height:9px;border-radius:50%}
+.cierre .d-tu{background:var(--tu)}.cierre .d-tck{background:var(--tck)}
+.cierre span{height:1px;background:var(--raya-2)}
+.firma{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.nombre{font-family:var(--mono);font-size:13px;font-weight:600;color:var(--tinta)}
+.enlaces{display:flex;gap:6px 22px;flex-wrap:wrap}
+.enlaces a{display:inline-flex;align-items:center;gap:7px;font-size:14px;font-weight:600;color:var(--tinta-2);text-decoration:none}
+.enlaces a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+.aviso-legal{margin-top:14px;font-size:12px;color:var(--tinta-3);max-width:80ch}
 
 main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 
@@ -110,6 +115,8 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 .panel{background:var(--hoja);border:1px solid var(--raya);border-radius:14px;padding:28px}
 .panel>h2+.msg{margin-top:6px}
 .panel>.msg{margin-bottom:18px}
+/* the mode list runs to the sheet's edges: no empty band below it */
+.panel>.modos:last-child{margin-bottom:-28px;border-bottom:0;border-radius:0 0 14px 14px;overflow:hidden}
 
 /* ---------------------------------------------------------------- modos:
    cada opcion dibuja quien habla con quien */
@@ -306,7 +313,7 @@ fieldset.push .copia{margin:-4px 0 14px}
 
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:900px){.dos{grid-template-columns:1fr}}
-@media (max-width:640px){.vista{order:3;width:100%}.vista button{flex:1}.panel{padding:16px}.modos{margin:0 -16px}.modo{padding:16px}h2{font-size:19px}.cable{gap:10px;margin-top:28px}.extremo{gap:7px}}
+@media (max-width:640px){.vista{order:3;width:100%}.vista button{flex:1}.panel{padding:16px}.modos{margin:0 -16px}.panel>.modos:last-child{margin-bottom:-16px}.modo{padding:16px}h2{font-size:19px}.cable{gap:10px;margin-top:28px}.extremo{gap:7px}}
 
 /* en un telefono el boton de copiar no cabe al lado: va encima del bloque */
 @media (max-width:640px){.copia button{position:static;margin:0 0 6px auto;display:flex}.copia pre{padding-right:12px}}
