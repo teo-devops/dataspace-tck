@@ -10,11 +10,13 @@
 <script src="app.js" defer></script>
 </head>
 <body>
+<svg class="sprite" aria-hidden="true"><symbol id="gh" viewBox="0 0 16 16"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol></svg>
 <header class="cabecera">
   <div class="cab-in">
     <div class="barra">
       <a class="marca" href="./" aria-label="dataspace-tck, start again">
-        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="6" cy="16" r="4.5" class="c-tu"/><path d="M10.5 16h11" class="c-hilo"/><circle cx="26" cy="16" r="4.5" class="c-tck"/></svg>
+        <!-- the brand mark: your connector (hollow) joined to the TCK (cobalt) -->
+        <svg viewBox="0 0 32 30" aria-hidden="true"><circle cx="7" cy="15" r="5" class="c-tu"/><circle cx="25" cy="15" r="5" class="c-tck"/><path d="M12 13H20M12 17H20" class="c-hilo"/></svg>
         <span>dataspace-tck</span>
       </a>
       <nav class="vista" role="tablist" aria-label="View">
@@ -22,17 +24,25 @@
         <button role="tab" id="v-experto" aria-selected="false">JSON plan</button>
       </nav>
       <a class="codigo" href="https://github.com/teo-devops/dataspace-tck" target="_blank" rel="noopener noreferrer">
-        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+        <svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg>
         Source
       </a>
     </div>
 
-    <div class="cable">
-      <span class="extremo tu"><i></i>your connector</span>
-      <span class="hilo" aria-hidden="true"><span class="pulso"></span></span>
-      <span class="extremo tck">the TCK<i></i></span>
+    <!-- Shown in full on the first step only: later steps keep the bar and the service line. -->
+    <div class="portada">
+      <div class="portada-txt">
+        <p class="antetitulo">Open source, Apache-2.0</p>
+        <h1>An open interoperability check for data space connectors</h1>
+        <p class="lema">Point it at your connector. It joins the data space and plays the other side, over DSP 2025-1 and DCP 1.0.</p>
+      </div>
+      <!-- The cases this service runs, as `dstck cases` prints them: filled in by app.js. -->
+      <figure class="isla portada-isla" aria-label="Cases this service can run">
+        <div class="isla-barra" aria-hidden="true"><i></i><i></i></div>
+        <pre id="isla-casos"><span class="apagado">$</span> dstck cases</pre>
+        <figcaption class="isla-ley"><span class="k-contrato">contract and identity</span><span class="k-datos">data</span></figcaption>
+      </figure>
     </div>
-    <p class="lema">One connector is enough. The TCK joins your data space as a participant and plays the other side, over DSP 2025-1 and DCP 1.0.</p>
 
     <dl class="servicio" id="servicio"><div class="dato"><dt>service</dt><dd>checking…</dd></div></dl>
   </div>
@@ -113,13 +123,16 @@
 </main>
 <footer class="pie">
   <div class="pie-in">
-    <p class="autor">Made by Mateo Gil
-      <a href="https://www.linkedin.com/in/mateogilmartinez/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-      <a href="https://github.com/teo-devops" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <!-- Personal website: add a third link here when it is published. -->
-    </p>
-    <p class="proyecto"><a href="https://github.com/teo-devops/dataspace-tck" target="_blank" rel="noopener noreferrer">dataspace-tck on GitHub</a>, open source under Apache-2.0. Issues and contributions welcome.</p>
-    <p class="aviso-legal">Not affiliated with or endorsed by the Eclipse Foundation, IDSA, DSSC or Gaia-X. Not an official TCK: passing it certifies nothing.</p>
+    <div class="firma">
+      <p class="nombre">dataspace-tck, by Mateo Gil <a class="perfil" href="https://github.com/teo-devops" target="_blank" rel="noopener noreferrer">@teo-devops</a></p>
+      <nav class="enlaces" aria-label="Author and source code">
+        <a href="https://www.linkedin.com/in/mateogilmartinez/" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="3.2" cy="3.3" r="1.7" fill="currentColor"/><rect x="1.7" y="6" width="3" height="8.5" rx=".4" fill="currentColor"/><path fill="currentColor" d="M6.6 6h2.8v1.2c.5-.8 1.5-1.4 2.8-1.4 2.2 0 2.9 1.4 2.9 3.4v5.3h-3V9.8c0-1-.3-1.6-1.2-1.6-1 0-1.4.7-1.4 1.6v4.7H6.6z"/></svg>LinkedIn</a>
+        <a href="https://github.com/teo-devops" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#gh"/></svg>GitHub</a>
+        <a href="https://github.com/teo-devops/dataspace-tck" target="_blank" rel="noopener noreferrer"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Source code</a>
+        <!-- Personal website: add a fourth link here when it is published. -->
+      </nav>
+    </div>
+    <p class="aviso-legal">Open source under Apache-2.0. Not affiliated with or endorsed by the Eclipse Foundation, IDSA, DSSC or Gaia-X, and not an official TCK: passing it certifies nothing.</p>
   </div>
 </footer>
 </body>

@@ -117,6 +117,8 @@ function eligeModo(id) {
 function irA(n) {
   if (n > 1 && !estado.modo) n = 1;
   if (n === 2 && !MODOS[estado.modo].identidad) n = 1;
+  estado.paso = n;
+  compacta();
   document.querySelectorAll("[data-panel]").forEach(p => p.hidden = p.dataset.panel !== String(n));
   document.querySelectorAll("#pasos li").forEach(li => {
     const p = Number(li.dataset.paso);
@@ -750,6 +752,25 @@ const MENSAJES = {
   "INT:01-01": ["catalog", "izq"], "INT:02-01": ["negotiation", "izq"], "INT:03-01": ["transfer", "izq"],
   "DAT:01-01": ["data without token", "izq"], "DAT:01-02": ["data with token", "izq"], "DAT:01-03": ["revoked token", "izq"],
 };
+// What a case is about, as the blog colours it: the contract and identity
+// conversation (lavender) or the data itself (blue).
+const viaDe = id => /^(DAT:|CON:03|PRV:03|INT:03)/.test(id) ? "datos" : "contrato";
+
+// The cover's island: one case per level, the way `dstck cases` lists them.
+const ISLA = ["PRO:01-01", "IDN:01-01", "CON:02-01", "CON:03-02", "PRV:03-01", "INT:02-01", "DAT:01-03"];
+function pintaIsla() {
+  const pre = $("#isla-casos");
+  const casos = estado.casos.filter(c => ISLA.includes(c.ID));
+  if (!casos.length) return;
+  const ancho = Math.max(...casos.map(c => c.Nivel.length));
+  const lineas = casos.map((c, i) => h("span", { class: "linea", style: `--i:${i + 1}` },
+    h("span", { class: "apagado" }, "* "), `${c.ID}  ${c.Nivel.padEnd(ancho)}  `,
+    h("span", { class: `k-${viaDe(c.ID)}` }, (MENSAJES[c.ID] || [""])[0])));
+  pre.replaceChildren(h("span", { class: "apagado" }, "$"), " dstck cases\n\n",
+    ...lineas.flatMap(l => [l, "\n"]),
+    h("span", { class: "apagado linea", style: `--i:${lineas.length + 1}` }, `\n${estado.casos.length} cases, driver edc-mgmt-v4`));
+}
+
 const ESTADOS = { pendiente: ["pending"], "en-curso": ["running"], pass: ["pass", "ok"], fail: ["fail", "ko"], error: ["TCK error", "ko"], skipped: ["skipped", "menos"] };
 
 // sigue la ejecucion por SSE y la dibuja como conversacion: las dos partes
@@ -769,10 +790,11 @@ function sigue(id, cont, esperados, quien) {
     h("div", { class: "parte tck" }, h("b", {}, "TCK"), h("small", {}, "ephemeral identity")));
   cont.classList.add("vivo");
   cont.replaceChildren(h("div", { class: "cabeza-ej" }, h("h2", {}, "Run"), veredicto, resumen),
-    h("div", { class: "conv" }, partes, lista), pie);
+    h("div", { class: "conv isla" }, h("div", { class: "isla-barra", "aria-hidden": "true" }, h("i"), h("i")), partes, lista), pie);
 
   const marca = (f, est) => {
-    f.li.className = `m e-${est}${f.li.querySelector(".id")?.textContent.startsWith("IDN:") ? " prep" : ""}`;
+    const cid = f.li.querySelector(".id")?.textContent || "";
+    f.li.className = `m e-${est} k-${viaDe(cid)}${cid.startsWith("IDN:") ? " prep" : ""}`;
     const [txt, icono] = ESTADOS[est] || [est];
     f.est.replaceChildren(...(icono ? [ic(icono)] : []), txt);
   };
@@ -913,8 +935,15 @@ const EJEMPLO = {
   provider: { dsp: "https://provider.example/api/dsp/2025-1", id: "did:web:provider.example" },
 };
 
+// The full cover (headline and cases) only on the first guided step; after it,
+// the header keeps its bar and the service line, and the work moves up.
+function compacta() {
+  document.body.classList.toggle("compacta", !$("#experto").hidden || (estado.paso || 1) !== 1);
+}
+
 function vista(experto) {
   $("#guiado").hidden = experto; $("#experto").hidden = !experto;
+  compacta();
   $("#v-guiado").setAttribute("aria-selected", String(!experto));
   $("#v-experto").setAttribute("aria-selected", String(experto));
 }
@@ -931,6 +960,7 @@ async function arranca() {
     estado.errorServicio = e.message;
   }
   pintaServicio();
+  pintaIsla();
   pintaModos();
 
   $("#v-guiado").onclick = () => vista(false);
