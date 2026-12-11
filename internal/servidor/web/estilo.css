@@ -1,44 +1,44 @@
-/* dataspace-tck · la prueba es una conversacion entre dos participantes:
-   tu conector (violeta) y el TCK (azul canal). Los colores de estado solo
-   aparecen donde dicen algo. */
+/* dataspace-tck · the test is a conversation between two participants: your
+   connector (plum) and the TCK (cobalt), joined by one wire. State colours only
+   appear where they say something. Fonts are self-hosted (OFL, see fonts/): the
+   service CSP allows nothing from other origins. */
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-next.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-next-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(fonts/martian-mono.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-style:normal;font-display:swap}
 :root{
-  --tinta:#0e1a2b;        /* texto y banda de cabecera */
-  --tinta-2:#3c4a5f;      /* texto secundario */
-  --tinta-3:#56657a;      /* metadatos (>=4.5:1 sobre --hoja) */
-  --papel:#eef1f5;        /* suelo */
-  --hoja:#ffffff;         /* superficies */
-  --hoja-2:#f6f8fb;       /* superficies hundidas: entradas, codigo */
-  --raya:rgba(14,26,43,.12);
-  --raya-2:rgba(14,26,43,.22);
-  --tu:#5a36c2;           /* tu conector */
-  --tu-suave:#efeafd;
-  --tck:#1c3f94;          /* el TCK, y la accion principal */
-  --tck-suave:#e6edfb;
-  --pasa:#17784a; --falla:#b3261e; --omitido:#7f5a00; --error:#b3261e;
-  --banda:#0e1a2b; --banda-texto:#e8edf5; --banda-tenue:#a5b2c6; --banda-raya:rgba(255,255,255,.14);
-  --sombra:0 1px 2px rgba(14,26,43,.06),0 4px 14px rgba(14,26,43,.06);
-  --mono:ui-monospace,"SF Mono","Cascadia Mono","JetBrains Mono",Menlo,Consolas,monospace;
-  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --tinta:#15191e;        /* text */
+  --tinta-2:#3d4651;      /* secondary text */
+  --tinta-3:#5b6570;      /* metadata (>=4.5:1 on --papel and --hoja) */
+  --papel:#e9ece7;        /* the bench: page ground */
+  --hoja:#fcfdfc;         /* the sheet the work happens on */
+  --hoja-2:#f2f4f1;       /* sunken: inputs, code */
+  --raya:rgba(21,25,30,.12);
+  --raya-2:rgba(21,25,30,.24);
+  --tu:#7a2e8e;           /* your connector */
+  --tu-suave:#f4e9f6;
+  --tck:#2347c8;          /* the TCK, and the main action */
+  --tck-suave:#e7ecfb;
+  --pasa:#1e7a46; --falla:#b3261e; --omitido:#8a5a00; --error:#b3261e;
+  --mono:"Martian Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
+  --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
-  --tinta:#e6ebf3;--tinta-2:#b4bfd0;--tinta-3:#93a0b4;
-  --papel:#0b111b;--hoja:#121a27;--hoja-2:#0e1520;
-  --raya:rgba(230,235,243,.10);--raya-2:rgba(230,235,243,.2);
-  --tu:#a68cff;--tu-suave:#231b44;--tck:#86a8ff;--tck-suave:#152447;
+  --tinta:#e7eae6;--tinta-2:#b7bfc6;--tinta-3:#929ca5;
+  --papel:#0f1316;--hoja:#161b20;--hoja-2:#12161a;
+  --raya:rgba(231,234,230,.11);--raya-2:rgba(231,234,230,.22);
+  --tu:#d29be0;--tu-suave:#2e1a35;--tck:#8ea6ff;--tck-suave:#18224a;
   --pasa:#4cc38a;--falla:#ff8b80;--omitido:#e2bd5a;--error:#ff8b80;
-  --banda:#060a11;--banda-raya:rgba(255,255,255,.1);
-  --sombra:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);
   color-scheme:dark;
 }}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--papel);color:var(--tinta);font:14px/1.55 var(--sans);caret-color:var(--tu);scrollbar-color:var(--raya-2) transparent}
+body{margin:0;background:var(--papel);color:var(--tinta);font:15px/1.55 var(--sans);font-stretch:87.5%;caret-color:var(--tu);scrollbar-color:var(--raya-2) transparent}
 ::selection{background:var(--tu-suave);color:var(--tinta)}
-code,pre,.mono,input.mono{font-family:var(--mono);font-size:12.5px}
+code,pre,.mono,input.mono{font-family:var(--mono);font-size:12px}
 h1,h2,h3{margin:0;text-wrap:balance}
-h2{font-size:22px;font-weight:650;letter-spacing:-.015em}
+h2{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
 h3{font-size:14px;font-weight:650;margin:20px 0 6px}
 p{margin:0}
 a{color:var(--tck);text-underline-offset:3px}
@@ -48,27 +48,55 @@ a{color:var(--tck);text-underline-offset:3px}
 .error{color:var(--falla);white-space:pre-wrap;margin-top:10px}
 svg.ic{width:14px;height:14px;flex:none;vertical-align:-2px}
 
-/* ---------------------------------------------------------------- banda */
-.banda{background:var(--banda);color:var(--banda-texto)}
-.banda-in{max-width:1080px;margin:0 auto;padding:14px 16px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.marca{display:flex;align-items:center;gap:10px;margin-right:auto}
-.marca svg{width:26px;height:26px}
-.marca h1{font-size:16px;font-weight:650;letter-spacing:-.01em}
-.marca p{font-size:12px;color:var(--banda-tenue)}
-.vista{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--banda-raya);border-radius:8px;padding:2px}
-.vista button{background:transparent;color:var(--banda-tenue);border:0;border-radius:6px;padding:5px 12px;font-weight:550;font-size:13px}
-.vista button:hover{color:var(--banda-texto)}
-.vista button[aria-selected=true]{background:rgba(255,255,255,.12);color:#fff}
-.servicio{border-top:1px solid var(--banda-raya)}
-.servicio .banda-in{padding-top:8px;padding-bottom:8px;gap:6px 18px;font-size:12px;color:var(--banda-tenue)}
-.dato{display:inline-flex;gap:6px;align-items:baseline;min-width:0;max-width:100%;white-space:nowrap}
-.dato b{color:var(--banda-texto);font-weight:550;font-family:var(--mono);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dato.si b{color:#8fe0b4}.dato.aviso b{color:#f2cf7a}
+/* ---------------------------------------------------------------- cabecera:
+   two endpoints and the wire between them, the same drawing as a run */
+.cab-in{max-width:1080px;margin:0 auto;padding:18px 16px 34px}
+.barra{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:9px;margin-right:auto;color:var(--tinta);text-decoration:none;font-family:var(--mono);font-weight:600;font-size:14px}
+.marca svg{width:30px;height:30px}
+.marca .c-tu{fill:var(--tu)}.marca .c-tck{fill:var(--tck)}.marca .c-hilo{stroke:var(--tinta-2);stroke-width:2}
+.vista{display:flex;border:1px solid var(--raya-2);border-radius:8px;padding:2px;background:var(--hoja)}
+.vista button{background:transparent;color:var(--tinta-2);border:0;border-radius:6px;padding:5px 12px;font-weight:600;font-size:13px}
+.vista button:hover:not([disabled]){background:var(--hoja-2);color:var(--tinta)}
+.vista button[aria-selected=true]{background:var(--tinta);color:var(--hoja)}
+.codigo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tinta-2);text-decoration:none;padding:6px 4px}
+.codigo:hover{color:var(--tinta);text-decoration:underline}
 
-main{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
+.cable{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:18px;margin:38px 0 14px}
+.extremo{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-stretch:80%;font-weight:600;font-size:clamp(20px,3.4vw,36px);letter-spacing:-.02em;line-height:1;white-space:nowrap}
+.extremo i{width:.42em;height:.42em;border-radius:50%;background:currentColor;flex:none}
+.extremo.tu{color:var(--tu)}.extremo.tck{color:var(--tck)}
+.hilo{position:relative;height:2px;background:var(--tinta-2)}
+/* the one moment of motion: a message goes out and its answer comes back */
+.pulso{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:2px;background:var(--tu);opacity:0;animation:mensaje 1.8s cubic-bezier(.65,0,.35,1) .4s 1 both}
+@keyframes mensaje{
+  0%{left:0;opacity:1;background:var(--tu)}
+  46%{left:calc(100% - 10px);opacity:1;background:var(--tu)}
+  54%{left:calc(100% - 10px);opacity:1;background:var(--tck)}
+  100%{left:0;opacity:0;background:var(--tck)}}
+@media (prefers-reduced-motion:reduce){.pulso{animation:none}}
+.lema{font-size:17px;line-height:1.5;color:var(--tinta-2);max-width:60ch}
+
+.servicio{display:flex;flex-wrap:wrap;gap:10px 32px;margin:24px 0 0;padding-top:14px;border-top:1px solid var(--raya)}
+.dato{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
+.dato dt{font-size:12px;color:var(--tinta-3)}
+.dato dd{margin:0;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dato.si dd{color:var(--pasa)}.dato.aviso dd{color:var(--omitido)}.dato.mal dd{color:var(--falla)}
+
+/* ---------------------------------------------------------------- pie */
+.pie{border-top:1px solid var(--raya)}
+.pie-in{max-width:1080px;margin:0 auto;padding:20px 16px 36px;display:grid;grid-template-columns:auto 1fr;gap:6px 40px;font-size:13px;color:var(--tinta-2)}
+.pie a{color:var(--tinta);font-weight:600;text-decoration-color:var(--raya-2)}
+.pie a:hover{text-decoration-color:currentColor}
+.autor a{margin-left:12px}
+.proyecto{justify-self:end;text-align:right}
+.aviso-legal{grid-column:1/-1;font-size:12px;color:var(--tinta-3)}
+@media (max-width:640px){.pie-in{grid-template-columns:1fr}.proyecto{justify-self:start;text-align:left}}
+
+main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 
 /* ---------------------------------------------------------------- pasos */
-.pasos{list-style:none;display:flex;margin:0 0 18px;padding:0;gap:0;flex-wrap:wrap;row-gap:8px}
+.pasos{list-style:none;display:flex;margin:6px 0 16px;padding:0;gap:0;flex-wrap:wrap;row-gap:8px}
 .pasos li{display:flex;align-items:center;gap:8px;color:var(--tinta-3);font-size:13px;font-weight:550;padding-right:14px}
 .pasos li:not(:last-child)::after{content:"";width:28px;height:1px;background:var(--raya-2);margin-left:6px}
 .pasos .marcador{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--raya-2);font-size:11px;font-variant-numeric:tabular-nums;background:var(--hoja)}
@@ -79,16 +107,16 @@ main{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
 .pasos li.saltado{opacity:.5}
 .pasos li.saltado .marcador{border-style:dashed}
 
-.panel{background:var(--hoja);border:1px solid var(--raya);border-radius:12px;padding:24px;box-shadow:var(--sombra)}
+.panel{background:var(--hoja);border:1px solid var(--raya);border-radius:14px;padding:28px}
 .panel>h2+.msg{margin-top:6px}
 .panel>.msg{margin-bottom:18px}
 
 /* ---------------------------------------------------------------- modos:
    cada opcion dibuja quien habla con quien */
-.modos{display:flex;flex-direction:column;border:1px solid var(--raya);border-radius:10px;overflow:hidden}
-.modo{all:unset;box-sizing:border-box;display:grid;grid-template-columns:132px 1fr auto;gap:18px;align-items:center;padding:16px 18px;cursor:pointer;background:var(--hoja);transition:background-color .15s ease-out}
+.modos{display:flex;flex-direction:column;border-top:1px solid var(--raya);border-bottom:1px solid var(--raya);margin:0 -28px;}
+.modo{all:unset;box-sizing:border-box;display:grid;grid-template-columns:132px 1fr auto;gap:18px;align-items:center;padding:18px 28px;cursor:pointer;background:var(--hoja);transition:background-color .15s ease-out}
 .modo+.modo{border-top:1px solid var(--raya)}
-.modo:hover:not([aria-disabled=true]){background:var(--hoja-2)}
+.modo:hover:not([aria-disabled=true]){background:var(--hoja-2);box-shadow:inset 3px 0 0 var(--tu)}
 .modo:focus-visible{outline:2px solid var(--tu);outline-offset:-2px}
 .modo strong{display:block;font-size:15px;font-weight:650}
 .modo .txt{color:var(--tinta-2);font-size:13px;margin-top:2px;max-width:62ch}
@@ -99,7 +127,7 @@ main{max-width:1080px;margin:0 auto;padding:22px 16px 64px}
 @media (max-width:640px){.modo{grid-template-columns:1fr;gap:8px}.modo .ids{text-align:left}}
 
 /* el mini diagrama de dos carriles */
-.mini{position:relative;height:40px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;font-size:10.5px;font-weight:650;letter-spacing:.02em}
+.mini{position:relative;height:40px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600}
 .mini .p{display:flex;flex-direction:column;align-items:center;gap:3px}
 .mini .p i{width:10px;height:10px;border-radius:50%}
 .mini .p.tu{color:var(--tu)}.mini .p.tu i{background:var(--tu)}
@@ -278,7 +306,7 @@ fieldset.push .copia{margin:-4px 0 14px}
 
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:900px){.dos{grid-template-columns:1fr}}
-@media (max-width:640px){.panel{padding:16px}h2{font-size:19px}.servicio .banda-in{flex-direction:column;align-items:flex-start;gap:2px}.vista{width:100%}.vista button{flex:1}}
+@media (max-width:640px){.vista{order:3;width:100%}.vista button{flex:1}.panel{padding:16px}.modos{margin:0 -16px}.modo{padding:16px}h2{font-size:19px}.cable{gap:10px;margin-top:28px}.extremo{gap:7px}}
 
 /* en un telefono el boton de copiar no cabe al lado: va encima del bloque */
 @media (max-width:640px){.copia button{position:static;margin:0 0 6px auto;display:flex}.copia pre{padding-right:12px}}
@@ -287,7 +315,7 @@ fieldset.push .copia{margin:-4px 0 14px}
 .byodp{background:var(--tck-suave);border:1px solid color-mix(in srgb,var(--tck) 25%,transparent);border-radius:10px;padding:10px 14px;margin:2px 0 14px;font-size:13px;line-height:1.55;color:var(--tinta)}
 .byodp>strong{color:var(--tck)}
 .grupo-vias{margin:0 0 10px}
-.grupo-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:650;color:var(--tinta-3);text-transform:uppercase;letter-spacing:.04em;margin:0 0 6px}
+.grupo-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:11.5px;font-weight:650;color:var(--tinta-2);margin:0 0 6px}
 .grupo-t .det{display:inline-flex;align-items:center;gap:8px;text-transform:none;letter-spacing:0;font-weight:500}
 .estado-det{color:var(--tinta-3);font-size:12px}
 .vias{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}

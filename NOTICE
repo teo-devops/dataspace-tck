@@ -7,3 +7,9 @@ It is not an official TCK of any specification.
 It implements the Dataspace Protocol and Decentralized Claims Protocol
 specifications (Eclipse Foundation, Apache-2.0). The GROUP:NN-NN case identifier
 grammar follows that of the eclipse-dataspacetck TCKs (Apache-2.0).
+
+The web UI bundles two fonts under the SIL Open Font License 1.1, with their
+licences next to them in internal/servidor/web/fonts/:
+  - Atkinson Hyperlegible Next, Copyright 2020-2024 The Atkinson Hyperlegible
+    Next Project Authors
+  - Martian Mono, Copyright 2021 The Martian Mono Project Authors
