@@ -6,29 +6,34 @@
 @font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-next-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"Martian Mono";src:url(fonts/martian-mono.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-style:normal;font-display:swap}
 :root{
-  --tinta:#15191e;        /* text */
-  --tinta-2:#3d4651;      /* secondary text */
-  --tinta-3:#5b6570;      /* metadata (>=4.5:1 on --papel and --hoja) */
-  --papel:#e9ece7;        /* the bench: page ground */
-  --hoja:#fcfdfc;         /* the sheet the work happens on */
-  --hoja-2:#f2f4f1;       /* sunken: inputs, code */
-  --raya:rgba(21,25,30,.12);
-  --raya-2:rgba(21,25,30,.24);
-  --tu:#7a2e8e;           /* your connector */
-  --tu-suave:#f4e9f6;
-  --tck:#2347c8;          /* the TCK, and the main action */
-  --tck-suave:#e7ecfb;
-  --pasa:#1e7a46; --falla:#b3261e; --omitido:#8a5a00; --error:#b3261e;
+  --tinta:#101820;        /* text */
+  --tinta-2:#3a4450;      /* secondary text */
+  --tinta-3:#56606b;      /* metadata (>=4.5:1 on --papel and --hoja) */
+  --papel:#f2f3f1;        /* page ground */
+  --hoja:#ffffff;         /* the sheet the work happens on */
+  --hoja-2:#f3f4f2;       /* sunken: inputs, code */
+  --raya:rgba(16,24,32,.12);
+  --raya-2:rgba(16,24,32,.26);
+  --tu:#a35d00;           /* your connector: amber */
+  --tu-suave:#f8ebd8;
+  --tck:#1b4d8c;          /* the TCK, and the main action: cyanotype blue */
+  --tck-suave:#e1eaf5;
+  --pasa:#1f7340; --falla:#b3261e; --omitido:#5e6670; --error:#b3261e;
+  /* the header is a blueprint: cyanotype ground, white lines */
+  --plano:#1b4d8c; --plano-raya:rgba(255,255,255,.07);
+  --plano-tinta:#ffffff; --plano-tinta-2:#dbe6f4; --plano-tenue:#b9cbe3;
+  --plano-tu:#ffb43c; --plano-aviso:#ffcf7a; --plano-pasa:#9fe3b8;
   --mono:"Martian Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
   --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
-  --tinta:#e7eae6;--tinta-2:#b7bfc6;--tinta-3:#929ca5;
-  --papel:#0f1316;--hoja:#161b20;--hoja-2:#12161a;
-  --raya:rgba(231,234,230,.11);--raya-2:rgba(231,234,230,.22);
-  --tu:#d29be0;--tu-suave:#2e1a35;--tck:#8ea6ff;--tck-suave:#18224a;
-  --pasa:#4cc38a;--falla:#ff8b80;--omitido:#e2bd5a;--error:#ff8b80;
+  --tinta:#e6eaee;--tinta-2:#b6bfc9;--tinta-3:#929ca7;
+  --papel:#0e1318;--hoja:#151b22;--hoja-2:#11161c;
+  --raya:rgba(230,234,238,.11);--raya-2:rgba(230,234,238,.22);
+  --tu:#e6a24a;--tu-suave:#33240f;--tck:#8fb4ff;--tck-suave:#16243d;
+  --pasa:#4cc38a;--falla:#ff8b80;--omitido:#9aa3ad;--error:#ff8b80;
+  --plano:#123a6b;--plano-raya:rgba(255,255,255,.06);
   color-scheme:dark;
 }}
 
@@ -50,39 +55,42 @@ a{color:var(--tck);text-underline-offset:3px}
 svg.ic{width:14px;height:14px;flex:none;vertical-align:-2px}
 
 /* ---------------------------------------------------------------- cabecera:
-   two endpoints and the wire between them, the same drawing as a run */
-.cab-in{max-width:1080px;margin:0 auto;padding:18px 16px 34px}
+   a blueprint. Two endpoints and the wire between them, the same drawing
+   as a run */
+.cabecera{background-color:var(--plano);background-image:linear-gradient(var(--plano-raya) 1px,transparent 1px),linear-gradient(90deg,var(--plano-raya) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;color:var(--plano-tinta)}
+.cab-in{max-width:1080px;margin:0 auto;padding:18px 16px 26px}
 .barra{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.marca{display:flex;align-items:center;gap:9px;margin-right:auto;color:var(--tinta);text-decoration:none;font-family:var(--mono);font-weight:600;font-size:14px}
+.marca{display:flex;align-items:center;gap:9px;margin-right:auto;color:var(--plano-tinta);text-decoration:none;font-family:var(--mono);font-weight:600;font-size:14px}
 .marca svg{width:30px;height:30px}
-.marca .c-tu{fill:var(--tu)}.marca .c-tck{fill:var(--tck)}.marca .c-hilo{stroke:var(--tinta-2);stroke-width:2}
-.vista{display:flex;border:1px solid var(--raya-2);border-radius:8px;padding:2px;background:var(--hoja)}
-.vista button{background:transparent;color:var(--tinta-2);border:0;border-radius:6px;padding:5px 12px;font-weight:600;font-size:13px}
-.vista button:hover:not([disabled]){background:var(--hoja-2);color:var(--tinta)}
-.vista button[aria-selected=true]{background:var(--tinta);color:var(--hoja)}
-.codigo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tinta-2);text-decoration:none;padding:6px 4px}
-.codigo:hover{color:var(--tinta);text-decoration:underline}
+.marca .c-tu{fill:var(--plano-tu)}.marca .c-tck{fill:var(--plano-tinta)}.marca .c-hilo{stroke:var(--plano-tinta);stroke-width:2}
+.vista{display:flex;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:2px}
+.vista button{background:transparent;color:var(--plano-tinta-2);border:0;border-radius:6px;padding:5px 12px;font-weight:600;font-size:13px}
+.vista button:hover:not([disabled]){background:rgba(255,255,255,.1);color:var(--plano-tinta)}
+.vista button[aria-selected=true]{background:var(--plano-tinta);color:var(--plano)}
+.cabecera :focus-visible{outline-color:var(--plano-tu)}
+.codigo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--plano-tinta-2);text-decoration:none;padding:6px 4px}
+.codigo:hover{color:var(--plano-tinta);text-decoration:underline}
 
 .cable{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:18px;margin:38px 0 14px}
 .extremo{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-stretch:80%;font-weight:600;font-size:clamp(20px,3.4vw,36px);letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .extremo i{width:.42em;height:.42em;border-radius:50%;background:currentColor;flex:none}
-.extremo.tu{color:var(--tu)}.extremo.tck{color:var(--tck)}
-.hilo{position:relative;height:2px;background:var(--tinta-2)}
+.extremo.tu{color:var(--plano-tu)}.extremo.tck{color:var(--plano-tinta)}
+.hilo{position:relative;height:2px;background:var(--plano-tinta)}
 /* the one moment of motion: a message goes out and its answer comes back */
-.pulso{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:2px;background:var(--tu);opacity:0;animation:mensaje 1.8s cubic-bezier(.65,0,.35,1) .4s 1 both}
+.pulso{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:2px;background:var(--plano-tu);opacity:0;animation:mensaje 1.8s cubic-bezier(.65,0,.35,1) .4s 1 both}
 @keyframes mensaje{
-  0%{left:0;opacity:1;background:var(--tu)}
-  46%{left:calc(100% - 10px);opacity:1;background:var(--tu)}
-  54%{left:calc(100% - 10px);opacity:1;background:var(--tck)}
-  100%{left:0;opacity:0;background:var(--tck)}}
+  0%{left:0;opacity:1;background:var(--plano-tu)}
+  46%{left:calc(100% - 10px);opacity:1;background:var(--plano-tu)}
+  54%{left:calc(100% - 10px);opacity:1;background:var(--plano-tinta)}
+  100%{left:0;opacity:0;background:var(--plano-tinta)}}
 @media (prefers-reduced-motion:reduce){.pulso{animation:none}}
-.lema{font-size:17px;line-height:1.5;color:var(--tinta-2);max-width:60ch}
+.lema{font-size:17px;line-height:1.5;color:var(--plano-tinta-2);max-width:60ch}
 
-.servicio{display:flex;flex-wrap:wrap;gap:10px 32px;margin:24px 0 0;padding-top:14px;border-top:1px solid var(--raya)}
+.servicio{display:flex;flex-wrap:wrap;gap:10px 32px;margin:24px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.25)}
 .dato{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
-.dato dt{font-size:12px;color:var(--tinta-3)}
-.dato dd{margin:0;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dato.si dd{color:var(--pasa)}.dato.aviso dd{color:var(--omitido)}.dato.mal dd{color:var(--falla)}
+.dato dt{font-size:12px;color:var(--plano-tenue)}
+.dato dd{margin:0;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--plano-tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dato.si dd{color:var(--plano-pasa)}.dato.aviso dd{color:var(--plano-aviso)}.dato.mal dd{color:#ffb4ab}
 
 /* ---------------------------------------------------------------- pie:
    the page closes with the same wire it opens with, small */
@@ -98,7 +106,7 @@ svg.ic{width:14px;height:14px;flex:none;vertical-align:-2px}
 .enlaces a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
 .aviso-legal{margin-top:14px;font-size:12px;color:var(--tinta-3);max-width:80ch}
 
-main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+main{max-width:1080px;margin:0 auto;padding:24px 16px 56px}
 
 /* ---------------------------------------------------------------- pasos */
 .pasos{list-style:none;display:flex;margin:6px 0 16px;padding:0;gap:0;flex-wrap:wrap;row-gap:8px}
@@ -112,11 +120,11 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 .pasos li.saltado{opacity:.5}
 .pasos li.saltado .marcador{border-style:dashed}
 
-.panel{background:var(--hoja);border:1px solid var(--raya);border-radius:14px;padding:28px}
+.panel{background:var(--hoja);border:1px solid var(--raya);border-radius:6px;padding:28px}
 .panel>h2+.msg{margin-top:6px}
 .panel>.msg{margin-bottom:18px}
 /* the mode list runs to the sheet's edges: no empty band below it */
-.panel>.modos:last-child{margin-bottom:-28px;border-bottom:0;border-radius:0 0 14px 14px;overflow:hidden}
+.panel>.modos:last-child{margin-bottom:-28px;border-bottom:0;border-radius:0 0 6px 6px;overflow:hidden}
 
 /* ---------------------------------------------------------------- modos:
    cada opcion dibuja quien habla con quien */
