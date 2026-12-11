@@ -9,6 +9,7 @@
 | 4 | [Playing the other side: negotiation, transfer and revocation](04-the-other-side.md) | [consumer](img/04-consumer.png) |
 | 5 | [From a guided web to a CI gate](05-web-to-ci.md) | [usage](img/05-usage.png) |
 | 6 | [Production-ready with GitOps](06-gitops.md) | [GitOps](img/06-gitops.png) |
+| 7 | [Four questions about your connector, one report](07-the-product.md) | [cover](covers/07-the-product.png) · [product](img/07-product.png) |
 
 Short LinkedIn announcements for each part: [`linkedin.md`](linkedin.md).
 
