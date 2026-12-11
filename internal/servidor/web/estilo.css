@@ -1,99 +1,137 @@
-/* dataspace-tck · the test is a conversation between two participants: your
-   connector (plum) and the TCK (cobalt), joined by one wire. State colours only
-   appear where they say something. Fonts are self-hosted (OFL, see fonts/): the
-   service CSP allows nothing from other origins. */
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-next.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Atkinson Hyperlegible Next";src:url(fonts/atkinson-next-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"Martian Mono";src:url(fonts/martian-mono.woff2) format("woff2");font-weight:100 800;font-stretch:75% 112.5%;font-style:normal;font-display:swap}
+/* dataspace-tck · the kubespace.es brand of the blog covers and diagrams
+   (docs/blog): parchment with a dot grid, black ink, one cobalt accent for
+   the focal element, lavender for the contract and identity conversation,
+   blue for the data. Terminal-like content sits on a dark dotted «island».
+   Fonts are self-hosted (OFL, see fonts/): the CSP allows no other origin. */
+@font-face{font-family:Inter;src:url(fonts/inter.woff2) format("woff2");font-weight:400 600;font-style:normal;font-display:swap}
+@font-face{font-family:Geist;src:url(fonts/geist.woff2) format("woff2");font-weight:500 600;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(fonts/geist-mono.woff2) format("woff2");font-weight:400 500;font-style:normal;font-display:swap}
 :root{
-  --tinta:#15191e;        /* text */
-  --tinta-2:#3d4651;      /* secondary text */
-  --tinta-3:#5b6570;      /* metadata (>=4.5:1 on --papel and --hoja) */
-  --papel:#e9ece7;        /* the bench: page ground */
-  --hoja:#fcfdfc;         /* the sheet the work happens on */
-  --hoja-2:#f2f4f1;       /* sunken: inputs, code */
-  --raya:rgba(21,25,30,.12);
-  --raya-2:rgba(21,25,30,.24);
-  --tu:#7a2e8e;           /* your connector */
-  --tu-suave:#f4e9f6;
-  --tck:#2347c8;          /* the TCK, and the main action */
-  --tck-suave:#e7ecfb;
-  --pasa:#1e7a46; --falla:#b3261e; --omitido:#8a5a00; --error:#b3261e;
-  --mono:"Martian Mono",ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,monospace;
-  --sans:"Atkinson Hyperlegible Next",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --papel:#f7f7f1;        /* parchment */
+  --punto:rgba(0,0,0,.075);
+  --hoja:#ffffff;         /* the sheet the work happens on */
+  --hoja-2:#f3f3ee;       /* sunken: inputs, code */
+  --tinta:#000000;
+  --tinta-2:#2b2b2b;
+  --tinta-3:#5f5f5a;      /* muted: 6:1 on parchment */
+  --raya:rgba(0,0,0,.1);
+  --raya-2:rgba(0,0,0,.2);
+  --acento:#244cff;       /* cobalt: the focal element and the main action */
+  --contrato:#6a4fc9;     /* contract and identity */
+  --datos:#1f63c4;        /* data */
+  /* the two participants, as the brand mark draws them */
+  --tu:#000000; --tu-suave:#ecece6; --sobre-tu:#ffffff;
+  --tck:#244cff; --tck-suave:#e7ebff; --sobre-tck:#ffffff;
+  --sobre:#ffffff;        /* text on the accent */
+  --pasa:#1a7f37; --falla:#c4261d; --omitido:#5f5f5a; --error:#c4261d;
+  --isla:#1d1f21; --isla-punto:rgba(255,255,255,.07);
+  --mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --rotulo:Geist,Inter,system-ui,sans-serif;
   color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
-  --tinta:#e7eae6;--tinta-2:#b7bfc6;--tinta-3:#929ca5;
-  --papel:#0f1316;--hoja:#161b20;--hoja-2:#12161a;
-  --raya:rgba(231,234,230,.11);--raya-2:rgba(231,234,230,.22);
-  --tu:#d29be0;--tu-suave:#2e1a35;--tck:#8ea6ff;--tck-suave:#18224a;
-  --pasa:#4cc38a;--falla:#ff8b80;--omitido:#e2bd5a;--error:#ff8b80;
+  --papel:#121314;--punto:rgba(255,255,255,.06);
+  --hoja:#1a1b1d;--hoja-2:#151618;
+  --tinta:#f2f2ee;--tinta-2:#d4d4d0;--tinta-3:#9a9a95;
+  --raya:rgba(255,255,255,.1);--raya-2:rgba(255,255,255,.2);
+  --acento:#7d95ff;--contrato:#c3aeff;--datos:#6aa8ff;
+  --tu:#f2f2ee;--tu-suave:#26272a;--sobre-tu:#000000;
+  --tck:#7d95ff;--tck-suave:#1d2440;--sobre-tck:#000000;
+  --sobre:#000000;
+  --pasa:#5bd08a;--falla:#ff8b80;--omitido:#9a9a95;--error:#ff8b80;
+  --isla:#0b0c0d;
   color-scheme:dark;
 }}
 
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--papel);color:var(--tinta);font:15px/1.55 var(--sans);font-stretch:87.5%;caret-color:var(--tu);scrollbar-color:var(--raya-2) transparent}
-::selection{background:var(--tu-suave);color:var(--tinta)}
-code,pre,.mono,input.mono{font-family:var(--mono);font-size:12px}
+body{margin:0;background-color:var(--papel);background-image:radial-gradient(var(--punto) .9px,transparent 1.3px);background-size:14px 14px;color:var(--tinta);font:15px/1.6 var(--sans);font-feature-settings:"cv03","cv04","cv09","cv11";caret-color:var(--acento);scrollbar-color:var(--raya-2) transparent}
+::selection{background:var(--tck-suave);color:var(--tinta)}
+code,pre,.mono,input.mono{font-family:var(--mono);font-size:12.5px}
 h1,h2,h3{margin:0;text-wrap:balance}
-h2{font-size:24px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
-h3{font-size:14px;font-weight:650;margin:20px 0 6px}
+h2{font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.2}
+h3{font-size:14px;font-weight:600;margin:20px 0 6px}
 p{margin:0}
-a{color:var(--tck);text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--tu);outline-offset:2px}
+a{color:var(--acento);text-underline-offset:3px}
+:focus-visible{outline:2px solid var(--acento);outline-offset:2px}
 .msg{color:var(--tinta-2);max-width:72ch}
 .tenue{color:var(--tinta-3);font-size:12px}
 .error{color:var(--falla);white-space:pre-wrap;margin-top:10px}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
 svg.ic{width:14px;height:14px;flex:none;vertical-align:-2px}
 
+/* ---------------------------------------------------------------- isla:
+   the dark dotted panel of the covers. Inside it the tokens are re-scoped,
+   so anything drawn there (the run's conversation, the cases) just works. */
+.isla{
+  --hoja:var(--isla);--hoja-2:rgba(255,255,255,.05);
+  --tinta:#ffffff;--tinta-2:#d4d4d0;--tinta-3:#9a9a9a;
+  --raya:rgba(255,255,255,.1);--raya-2:rgba(255,255,255,.2);
+  --contrato:#c3aeff;--datos:#6aa8ff;--acento:#7d95ff;
+  --tu:#ffffff;--tu-suave:rgba(255,255,255,.08);--sobre-tu:#000000;
+  --tck:#7d95ff;--tck-suave:rgba(125,149,255,.14);--sobre-tck:#000000;
+  --pasa:#5bd08a;--falla:#ff8b80;--omitido:#b0b0aa;--error:#ff8b80;
+  background-color:var(--isla);background-image:radial-gradient(var(--isla-punto) .8px,transparent 1.2px);background-size:10px 10px;
+  color:var(--tinta);border-radius:16px;
+}
+@media (prefers-color-scheme:dark){.isla{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}}
+.isla-barra{display:flex;gap:6px;margin-bottom:22px}
+.isla-barra i{width:28px;height:4px;border-radius:2px;background:#c3aeff}
+.isla-barra i+i{background:#6aa8ff}
+.k-contrato{color:var(--contrato)}.k-datos{color:var(--datos)}
+
 /* ---------------------------------------------------------------- cabecera:
-   two endpoints and the wire between them, the same drawing as a run */
-.cab-in{max-width:1080px;margin:0 auto;padding:18px 16px 34px}
-.barra{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.marca{display:flex;align-items:center;gap:9px;margin-right:auto;color:var(--tinta);text-decoration:none;font-family:var(--mono);font-weight:600;font-size:14px}
-.marca svg{width:30px;height:30px}
-.marca .c-tu{fill:var(--tu)}.marca .c-tck{fill:var(--tck)}.marca .c-hilo{stroke:var(--tinta-2);stroke-width:2}
-.vista{display:flex;border:1px solid var(--raya-2);border-radius:8px;padding:2px;background:var(--hoja)}
-.vista button{background:transparent;color:var(--tinta-2);border:0;border-radius:6px;padding:5px 12px;font-weight:600;font-size:13px}
+   the blog cover. A headline and the cases on the island, on the first step
+   only; later steps keep the bar and the service line */
+.cab-in{max-width:1120px;margin:0 auto;padding:22px 20px 8px}
+.barra{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.marca{display:flex;align-items:center;gap:10px;margin-right:auto;color:var(--tinta);text-decoration:none;font-size:18px;font-weight:500;letter-spacing:-.01em}
+.marca svg{width:26px;height:24px}
+.marca .c-tu{fill:none;stroke:var(--tinta);stroke-width:2}.marca .c-tck{fill:var(--tck)}.marca .c-hilo{stroke:var(--tinta);stroke-width:2}
+.vista{display:flex;border:1px solid var(--raya);border-radius:999px;padding:3px;background:var(--hoja)}
+.vista button{background:transparent;color:var(--tinta-2);border:0;border-radius:999px;padding:6px 14px;font:500 13px/1.2 var(--rotulo)}
 .vista button:hover:not([disabled]){background:var(--hoja-2);color:var(--tinta)}
-.vista button[aria-selected=true]{background:var(--tinta);color:var(--hoja)}
-.codigo{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--tinta-2);text-decoration:none;padding:6px 4px}
+.vista button[aria-selected=true]{background:var(--tinta);color:var(--papel)}
+.codigo{display:inline-flex;align-items:center;gap:6px;font:500 13px var(--rotulo);color:var(--tinta-2);text-decoration:none;padding:6px 4px}
 .codigo:hover{color:var(--tinta);text-decoration:underline}
 
-.cable{display:grid;grid-template-columns:auto minmax(40px,1fr) auto;align-items:center;gap:18px;margin:38px 0 14px}
-.extremo{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-stretch:80%;font-weight:600;font-size:clamp(20px,3.4vw,36px);letter-spacing:-.02em;line-height:1;white-space:nowrap}
-.extremo i{width:.42em;height:.42em;border-radius:50%;background:currentColor;flex:none}
-.extremo.tu{color:var(--tu)}.extremo.tck{color:var(--tck)}
-.hilo{position:relative;height:2px;background:var(--tinta-2)}
-/* the one moment of motion: a message goes out and its answer comes back */
-.pulso{position:absolute;top:-4px;left:0;width:10px;height:10px;border-radius:2px;background:var(--tu);opacity:0;animation:mensaje 1.8s cubic-bezier(.65,0,.35,1) .4s 1 both}
-@keyframes mensaje{
-  0%{left:0;opacity:1;background:var(--tu)}
-  46%{left:calc(100% - 10px);opacity:1;background:var(--tu)}
-  54%{left:calc(100% - 10px);opacity:1;background:var(--tck)}
-  100%{left:0;opacity:0;background:var(--tck)}}
-@media (prefers-reduced-motion:reduce){.pulso{animation:none}}
-.lema{font-size:17px;line-height:1.5;color:var(--tinta-2);max-width:60ch}
+.portada{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,500px);gap:48px;align-items:center;margin:56px 0 8px}
+.antetitulo{font:600 15px var(--rotulo);color:var(--acento)}
+.portada h1{margin-top:14px;font-size:clamp(34px,4.6vw,52px);line-height:1.1;font-weight:400;letter-spacing:-.025em;color:var(--tinta)}
+.lema{margin-top:18px;font-size:18px;line-height:1.5;color:var(--tinta-2);max-width:34ch}
+.portada-isla{margin:0;padding:30px 30px 24px;min-width:0}
+.portada-isla pre{margin:0;font-size:13.5px;line-height:1.75;white-space:pre;overflow:hidden;text-overflow:ellipsis;color:var(--tinta)}
+.portada-isla .apagado{color:var(--tinta-3)}
+/* the one moment of motion: the cases arrive one by one, as the CLI prints them */
+.portada-isla .linea{opacity:0;animation:llega .32s ease-out calc(var(--i) * 90ms + 250ms) forwards}
+@keyframes llega{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.portada-isla .linea{animation:none;opacity:1}}
+.isla-ley{display:flex;gap:18px;margin-top:16px;padding-top:12px;border-top:1px solid var(--raya);font:500 12px var(--rotulo)}
+.isla-ley span{display:inline-flex;align-items:center;gap:7px}
+.isla-ley span::before{content:"";width:14px;height:3px;border-radius:2px;background:currentColor}
+body.compacta .portada{display:none}
 
-.servicio{display:flex;flex-wrap:wrap;gap:10px 32px;margin:24px 0 0;padding-top:14px;border-top:1px solid var(--raya)}
-.dato{display:flex;flex-direction:column;gap:1px;min-width:0;max-width:100%}
-.dato dt{font-size:12px;color:var(--tinta-3)}
-.dato dd{margin:0;font-family:var(--mono);font-size:12px;font-weight:500;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dato.si dd{color:var(--pasa)}.dato.aviso dd{color:var(--omitido)}.dato.mal dd{color:var(--falla)}
+.servicio{display:flex;flex-wrap:wrap;gap:6px 28px;margin:28px 0 0;padding:12px 0 0;border-top:1px solid var(--raya)}
+body.compacta .servicio{margin-top:16px}
+.dato{display:flex;gap:8px;align-items:baseline;min-width:0;max-width:100%;font-family:var(--mono);font-size:12px}
+.dato dt{color:var(--tinta-3);white-space:nowrap}
+.dato dd{margin:0;color:var(--tinta);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dato.si dd{color:var(--pasa)}.dato.aviso dd{color:var(--contrato)}.dato.mal dd{color:var(--falla)}
+@media (max-width:860px){.portada{grid-template-columns:1fr;gap:32px;margin-top:36px}.lema{max-width:46ch}}
+@media (max-width:480px){.portada-isla{padding:22px 18px 18px}.portada-isla pre{font-size:11.5px}}
 
 /* ---------------------------------------------------------------- pie */
-.pie{border-top:1px solid var(--raya)}
-.pie-in{max-width:1080px;margin:0 auto;padding:20px 16px 36px;display:grid;grid-template-columns:auto 1fr;gap:6px 40px;font-size:13px;color:var(--tinta-2)}
-.pie a{color:var(--tinta);font-weight:600;text-decoration-color:var(--raya-2)}
-.pie a:hover{text-decoration-color:currentColor}
-.autor a{margin-left:12px}
-.proyecto{justify-self:end;text-align:right}
-.aviso-legal{grid-column:1/-1;font-size:12px;color:var(--tinta-3)}
-@media (max-width:640px){.pie-in{grid-template-columns:1fr}.proyecto{justify-self:start;text-align:left}}
-
-main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
+.pie{padding:0 20px}
+.pie-in{max-width:1080px;margin:0 auto;padding:22px 0 40px;border-top:1px solid var(--raya)}
+.firma{display:flex;align-items:baseline;justify-content:space-between;gap:10px 24px;flex-wrap:wrap}
+.nombre{font-size:15px;font-weight:500;color:var(--tinta)}
+.perfil{margin-left:6px;font:500 13px var(--mono);color:var(--acento);text-decoration:none}
+.perfil:hover{text-decoration:underline}
+.enlaces{display:flex;gap:6px 22px;flex-wrap:wrap}
+.enlaces a{display:inline-flex;align-items:center;gap:7px;font:500 14px var(--rotulo);color:var(--tinta-2);text-decoration:none}
+.enlaces a:hover{color:var(--tinta);text-decoration:underline;text-underline-offset:4px}
+.aviso-legal{margin-top:14px;font-family:var(--mono);font-size:12px;color:var(--tinta-3);max-width:90ch}
 
 /* ---------------------------------------------------------------- pasos */
 .pasos{list-style:none;display:flex;margin:6px 0 16px;padding:0;gap:0;flex-wrap:wrap;row-gap:8px}
@@ -101,24 +139,27 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 .pasos li:not(:last-child)::after{content:"";width:28px;height:1px;background:var(--raya-2);margin-left:6px}
 .pasos .marcador{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid var(--raya-2);font-size:11px;font-variant-numeric:tabular-nums;background:var(--hoja)}
 .pasos li.hecho{color:var(--tinta-2)}
-.pasos li.hecho .marcador{background:var(--tck);border-color:var(--tck);color:#fff}
+.pasos li.hecho .marcador{background:var(--tinta);border-color:var(--tinta);color:var(--papel)}
 .pasos li.actual{color:var(--tinta)}
-.pasos li.actual .marcador{border:2px solid var(--tu);color:var(--tu);font-weight:700}
+.pasos li.actual .marcador{border:2px solid var(--acento);color:var(--acento);font-weight:700}
 .pasos li.saltado{opacity:.5}
 .pasos li.saltado .marcador{border-style:dashed}
 
-.panel{background:var(--hoja);border:1px solid var(--raya);border-radius:14px;padding:28px}
+main{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+.panel{background:var(--hoja);border:1px solid var(--raya);border-radius:16px;padding:32px}
 .panel>h2+.msg{margin-top:6px}
 .panel>.msg{margin-bottom:18px}
+/* the mode list runs to the sheet's edges: no empty band below it */
+.panel>.modos:last-child{margin-bottom:-32px;border-bottom:0;border-radius:0 0 16px 16px;overflow:hidden}
 
 /* ---------------------------------------------------------------- modos:
    cada opcion dibuja quien habla con quien */
-.modos{display:flex;flex-direction:column;border-top:1px solid var(--raya);border-bottom:1px solid var(--raya);margin:0 -28px;}
-.modo{all:unset;box-sizing:border-box;display:grid;grid-template-columns:132px 1fr auto;gap:18px;align-items:center;padding:18px 28px;cursor:pointer;background:var(--hoja);transition:background-color .15s ease-out}
+.modos{display:flex;flex-direction:column;border-top:1px solid var(--raya);border-bottom:1px solid var(--raya);margin:0 -32px;}
+.modo{all:unset;box-sizing:border-box;display:grid;grid-template-columns:132px 1fr auto;gap:18px;align-items:center;padding:20px 32px;cursor:pointer;background:var(--hoja);transition:background-color .15s ease-out}
 .modo+.modo{border-top:1px solid var(--raya)}
-.modo:hover:not([aria-disabled=true]){background:var(--hoja-2);box-shadow:inset 3px 0 0 var(--tu)}
+.modo:hover:not([aria-disabled=true]){background:var(--hoja-2);box-shadow:inset 3px 0 0 var(--acento)}
 .modo:focus-visible{outline:2px solid var(--tu);outline-offset:-2px}
-.modo strong{display:block;font-size:15px;font-weight:650}
+.modo strong{display:block;font-size:16px;font-weight:600;letter-spacing:-.01em}
 .modo .txt{color:var(--tinta-2);font-size:13px;margin-top:2px;max-width:62ch}
 .modo .no{display:block;color:var(--falla);font-size:12px;margin-top:6px}
 .modo .ids{font-family:var(--mono);font-size:11.5px;color:var(--tinta-3);text-align:right;white-space:pre;line-height:1.5}
@@ -130,7 +171,7 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 .mini{position:relative;height:40px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;font-weight:600}
 .mini .p{display:flex;flex-direction:column;align-items:center;gap:3px}
 .mini .p i{width:10px;height:10px;border-radius:50%}
-.mini .p.tu{color:var(--tu)}.mini .p.tu i{background:var(--tu)}
+.mini .p.tu{color:var(--tu)}.mini .p.tu i{background:transparent;box-shadow:inset 0 0 0 2px var(--tu)}
 .mini .p.tck{color:var(--tck)}.mini .p.tck i{background:var(--tck)}
 .mini .f{height:0;border-top:1.5px solid var(--tinta-3);position:relative;margin-bottom:14px}
 .mini .f::after{content:"";position:absolute;top:-5px;border:4px solid transparent}
@@ -145,7 +186,7 @@ main{max-width:1080px;margin:0 auto;padding:0 16px 56px}
 input,select,textarea{font:inherit;color:var(--tinta);background:var(--hoja-2);border:1px solid var(--raya-2);border-radius:7px;padding:8px 10px;width:100%;min-width:0;transition:border-color .15s ease-out,box-shadow .15s ease-out}
 input::placeholder,textarea::placeholder{color:var(--tinta-3)}
 input:hover,textarea:hover{border-color:var(--tinta-3)}
-input:focus,textarea:focus{outline:none;border-color:var(--tu);box-shadow:0 0 0 3px var(--tu-suave)}
+input:focus,textarea:focus{outline:none;border-color:var(--acento);box-shadow:0 0 0 3px var(--tck-suave)}
 input[readonly]{background:transparent;border-style:dashed;color:var(--tinta-2);font-family:var(--mono);font-size:12.5px}
 input.mal{border-color:var(--falla);box-shadow:0 0 0 3px color-mix(in srgb,var(--falla) 15%,transparent)}
 input[type=radio]{width:auto;accent-color:var(--tu);margin:0}
@@ -157,21 +198,21 @@ fieldset{border:1px solid var(--raya);border-radius:10px;padding:14px 16px 0;mar
 legend{font-weight:650;font-size:13px;padding:0 6px;margin-left:-6px}
 .opciones{display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 14px}
 .opciones label{display:flex;gap:8px;align-items:center;cursor:pointer;font-size:13px;border:1px solid var(--raya-2);border-radius:7px;padding:7px 12px;transition:border-color .15s,background-color .15s}
-.opciones label:has(input:checked){border-color:var(--tu);background:var(--tu-suave);color:var(--tinta)}
+.opciones label:has(input:checked){border-color:var(--acento);background:var(--tck-suave);color:var(--tinta)}
 .opciones label:has(input:disabled){opacity:.5;cursor:not-allowed}
 
-button{font:inherit;font-weight:600;font-size:13px;background:var(--tck);color:#fff;border:1px solid transparent;border-radius:7px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s ease-out,transform .1s ease-out}
-button:hover:not([disabled]){background:color-mix(in srgb,var(--tck) 86%,#000)}
+button{font:500 14px/1.2 var(--rotulo);background:var(--acento);color:var(--sobre);border:1px solid transparent;border-radius:999px;padding:10px 20px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background-color .15s ease-out,transform .1s ease-out}
+button:hover:not([disabled]){background:color-mix(in srgb,var(--acento) 86%,#000)}
 button:active:not([disabled]){transform:translateY(1px)}
 button[disabled]{opacity:.45;cursor:not-allowed}
-button.sec{background:transparent;color:var(--tinta);border-color:var(--raya-2);font-weight:550}
+button.sec{background:var(--hoja);color:var(--tinta);border-color:var(--raya-2);font-weight:500}
 button.sec:hover:not([disabled]){background:var(--hoja-2);border-color:var(--tinta-3)}
 button.mini-b{padding:3px 9px;font-size:12px;font-weight:550}
 .acciones{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:20px}
 .acciones.izq{justify-content:flex-start;margin-top:12px}
 
 /* «Antes de ejecutar»: lo que hay que hacer en tu conector */
-.antes{background:var(--tu-suave);border-radius:10px;padding:14px 16px 6px;margin:0 0 20px}
+.antes{background:var(--tu-suave);border-radius:12px;padding:14px 16px 6px;margin:0 0 20px}
 .antes>strong{display:flex;align-items:center;gap:8px;color:var(--tu);font-size:13px}
 .antes ol{margin:8px 0 0;padding-left:20px;color:var(--tinta)}
 .antes li{margin:0 0 10px;padding-left:2px}
@@ -205,15 +246,16 @@ button.mini-b{padding:3px 9px;font-size:12px;font-weight:550}
 /* El diagrama se adapta a SU ancho (guiado a pagina completa, o media
    columna en el modo experto), no al de la pantalla. */
 .vivo{container-type:inline-size}
-.conv{--carril:132px;position:relative;margin-top:16px}
+.conv{--carril:132px;position:relative;margin-top:16px;padding:20px 8px 14px}
+.conv .isla-barra{margin:4px 0 12px calc(var(--carril)/2 - 14px)}
 /* las dos lineas de vida */
-.conv::before,.conv::after{content:"";position:absolute;top:58px;bottom:0;width:2px;border-radius:2px}
-.conv::before{left:calc(var(--carril)/2 - 1px);background:color-mix(in srgb,var(--tu) 35%,transparent)}
-.conv::after{right:calc(var(--carril)/2 - 1px);background:color-mix(in srgb,var(--tck) 35%,transparent)}
-.partes{display:grid;grid-template-columns:var(--carril) 1fr var(--carril);align-items:start;position:sticky;top:0;z-index:2;background:var(--hoja);padding:4px 0 10px}
+.conv::before,.conv::after{content:"";position:absolute;top:96px;bottom:14px;width:2px;border-radius:2px}
+.conv::before{left:calc(var(--carril)/2 + 7px);background:color-mix(in srgb,var(--tu) 35%,transparent)}
+.conv::after{right:calc(var(--carril)/2 + 7px);background:color-mix(in srgb,var(--tck) 35%,transparent)}
+.partes{display:grid;grid-template-columns:var(--carril) 1fr var(--carril);align-items:start;position:sticky;top:0;z-index:2;background:var(--isla);padding:4px 0 10px}
 .parte{display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;min-width:0}
-.parte b{font-size:12px;font-weight:700;padding:4px 10px;border-radius:7px;color:#fff;white-space:nowrap}
-.parte.tu b{background:var(--tu)}.parte.tck b{background:var(--tck)}
+.parte b{font:600 12px var(--rotulo);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.parte.tu b{background:var(--tu);color:var(--sobre-tu)}.parte.tck b{background:var(--tck);color:var(--sobre-tck)}
 .parte small{font-family:var(--mono);font-size:10.5px;color:var(--tinta-3);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .mensajes{list-style:none;margin:0;padding:0}
@@ -222,7 +264,8 @@ button.mini-b{padding:3px 9px;font-size:12px;font-weight:550}
 .m .cuerpo{grid-column:1/-1;padding:6px calc(var(--carril)/2 + 18px) 0;min-width:0}
 .m .rotulo{grid-column:2;display:flex;align-items:baseline;justify-content:center;gap:8px;font-size:12.5px;min-width:0}
 .m .rotulo .id{font-family:var(--mono);font-size:11.5px;color:var(--tinta-3)}
-.m .rotulo .que{font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m.k-contrato .rotulo .que{color:var(--contrato)}.m.k-datos .rotulo .que{color:var(--datos)}
+.m .rotulo .que{font-family:var(--mono);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .m .est{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap}
 
 /* la flecha: va de linea de vida a linea de vida */
@@ -306,7 +349,7 @@ fieldset.push .copia{margin:-4px 0 14px}
 
 .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
 @media (max-width:900px){.dos{grid-template-columns:1fr}}
-@media (max-width:640px){.vista{order:3;width:100%}.vista button{flex:1}.panel{padding:16px}.modos{margin:0 -16px}.modo{padding:16px}h2{font-size:19px}.cable{gap:10px;margin-top:28px}.extremo{gap:7px}}
+@media (max-width:640px){.vista{order:3;width:100%}.vista button{flex:1}.panel{padding:18px;border-radius:14px}.modos{margin:0 -18px}.panel>.modos:last-child{margin-bottom:-18px}.modo{padding:16px 18px}h2{font-size:21px}}
 
 /* en un telefono el boton de copiar no cabe al lado: va encima del bloque */
 @media (max-width:640px){.copia button{position:static;margin:0 0 6px auto;display:flex}.copia pre{padding-right:12px}}
@@ -330,8 +373,8 @@ fieldset.push .copia{margin:-4px 0 14px}
 .via .origen.ok{color:var(--pasa);font-weight:600}
 .via .origen.ko{color:var(--falla);font-weight:600}
 .via .sentido{font-size:10px;font-weight:750;letter-spacing:.05em;border-radius:4px;padding:2px 5px;color:var(--tinta-2);background:var(--hoja-2)}
-.via .sentido.pull{color:#fff;background:var(--tck)}
-.via .sentido.push{color:#fff;background:var(--tu)}
+.via .sentido.pull{color:var(--sobre-tck);background:var(--tck)}
+.via .sentido.push{color:var(--sobre-tu);background:var(--tu)}
 .via .quita{all:unset;display:inline-flex;align-items:center;padding:0 8px;cursor:pointer;color:var(--tinta-3);border-left:1px solid var(--raya)}
 .via .quita:hover{color:var(--falla)}
 .via .quita:focus-visible{outline:2px solid var(--tck);outline-offset:-2px}
