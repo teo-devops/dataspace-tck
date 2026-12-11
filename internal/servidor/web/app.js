@@ -97,7 +97,7 @@ function pintaModos() {
     const ids = estado.casos.filter(m.casos).map(c => c.ID);
     // Quien inicia la conversacion: la flecha va del que pregunta al que responde.
     const mini = h("span", { class: "mini", "aria-hidden": "true" },
-      h("span", { class: "p tu" }, h("i"), "YOU"), h("span", { class: `f ${m.sentido}` }), h("span", { class: "p tck" }, h("i"), "TCK"));
+      h("span", { class: "p tu" }, h("i"), "you"), h("span", { class: `f ${m.sentido}` }), h("span", { class: "p tck" }, h("i"), "TCK"));
     cont.append(h("button", {
       class: "modo", type: "button", "aria-disabled": no ? "true" : null,
       onclick: () => { if (!no) eligeModo(id); },
@@ -896,13 +896,15 @@ const hora = t => new Date(t).toLocaleTimeString([], { hour: "2-digit", minute: 
 
 function pintaServicio() {
   const s = estado.servicio;
-  const dato = (k, v, tono) => h("span", { class: `dato ${tono || ""}`, title: String(v) }, k, h("b", {}, v));
+  const dato = (k, v, tono) => h("div", { class: `dato ${tono || ""}`, title: String(v) }, h("dt", {}, k), h("dd", {}, v));
+  if (estado.errorServicio)
+    return $("#servicio").replaceChildren(dato("service", `could not be queried: ${estado.errorServicio}`, "mal"));
   $("#servicio").replaceChildren(...[
     dato("version", s.version || "?"),
-    dato("DID control", s.proof_of_control ? "required" : "not required · lab", s.proof_of_control ? "si" : "aviso"),
+    dato("DID control", s.proof_of_control ? "required" : "not required (lab)", s.proof_of_control ? "si" : "aviso"),
     s.public ? dato("public URL", s.public) : dato("TCK identity", "no (no -public)", "aviso"),
     s.sandbox ? dato("sandbox issuer", s.sandbox.issuer) : null,
-    s.lab ? dato("network", [s.lab.did_http && "did:web over http", s.lab.search_domain && `search ${s.lab.search_domain}`].filter(Boolean).join(" · "), "aviso") : null].filter(Boolean));
+    s.lab ? dato("network", [s.lab.did_http && "did:web over http", s.lab.search_domain && `search ${s.lab.search_domain}`].filter(Boolean).join(", "), "aviso") : null].filter(Boolean));
 }
 
 const EJEMPLO = {
@@ -926,7 +928,7 @@ async function arranca() {
     // Las filas de la API, a la forma con la que trabaja esta pagina.
     estado.casos = casos.map(c => ({ ID: c.id, Nivel: c.level, Titulo: c.title, Referencia: c.reference, Obligatorio: c.required, Depende: c.depends_on }));
   } catch (e) {
-    $("#servicio").replaceChildren(h("span", { class: "error" }, `Could not query the service: ${e.message}`));
+    estado.errorServicio = e.message;
   }
   pintaServicio();
   pintaModos();
