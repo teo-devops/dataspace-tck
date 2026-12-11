@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>dataspace-tck on one page</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #f7f7f1; color: #000000; min-height: 100vh; display: flex;
+      align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: 'Geist', system-ui, sans-serif; font-size: 0.875rem; font-weight: 600; color: #244cff; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Inter', system-ui, sans-serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2.4rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1200px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">dataspace-tck · the product</p>
+    <h1>Who comes to it, what they ask, what they leave with</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1200 632" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="product-title product-desc">
+        <title id="product-title">dataspace-tck on one page</title>
+        <desc id="product-desc">Three kinds of user (a connector developer, a new data space participant, a platform team) each ask one question, which maps to one mode: the DSP probe, sandbox credentials, testing a provider, or testing a consumer. Every mode ends in the same thing: a verdict per case with redacted evidence, shown live in the web and saved as Markdown, JSON or JUnit for a pipeline.</desc>
+        <defs>
+<marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5f5f5a"/></marker>
+<marker id="arrow-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#5f5f5a"/></marker>
+<marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#244cff"/></marker>
+<marker id="arrow-accent-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#244cff"/></marker>
+<marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1f63c4"/></marker>
+<marker id="arrow-link-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#1f63c4"/></marker>
+<marker id="arrow-contract" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#6a4fc9"/></marker>
+<marker id="arrow-contract-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#6a4fc9"/></marker>
+<marker id="arrow-ink" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#000000"/></marker>
+<marker id="arrow-ink-start" markerWidth="8" markerHeight="6" refX="1" refY="3" orient="auto"><polygon points="8 0, 0 3, 8 6" fill="#000000"/></marker>
+<pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(0,0,0,0.075)"/></pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="#f7f7f1"/>
+        <rect width="100%" height="100%" fill="url(#dots)"/>
+<rect x="40" y="72" width="344" height="460" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/><rect x="56" y="76" width="108" height="12" rx="2" fill="#f7f7f1"/><text x="110.0" y="85" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">WHO COMES TO IT</text>
+<rect x="420" y="72" width="360" height="460" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/><rect x="436" y="76" width="188" height="12" rx="2" fill="#f7f7f1"/><text x="530.0" y="85" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">THE QUESTION · ONE MODE EACH</text>
+<rect x="840" y="72" width="320" height="460" rx="8" fill="rgba(0,0,0,0.02)" stroke="rgba(0,0,0,0.25)" stroke-width="0.8" stroke-dasharray="4,3"/><rect x="856" y="76" width="136" height="12" rx="2" fill="#f7f7f1"/><text x="924.0" y="85" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">WHAT THEY LEAVE WITH</text>
+<rect x="64" y="116" width="296" height="112" rx="6" fill="#f7f7f1"/>
+<rect x="64" y="116" width="296" height="112" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="76" y="128" width="40" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="96.0" y="138" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">BUILD</text>
+<text x="212.0" y="162" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Connector developer</text>
+<text x="212.0" y="184" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">before a release:</text>
+<text x="212.0" y="202" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">does it still interoperate?</text>
+<rect x="64" y="252" width="296" height="112" rx="6" fill="#f7f7f1"/>
+<rect x="64" y="252" width="296" height="112" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="76" y="264" width="36" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="94.0" y="274" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">JOIN</text>
+<text x="212.0" y="298" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">New participant</text>
+<text x="212.0" y="320" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">first day in a data space:</text>
+<text x="212.0" y="338" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">identity, credentials, data</text>
+<rect x="64" y="388" width="296" height="112" rx="6" fill="#f7f7f1"/>
+<rect x="64" y="388" width="296" height="112" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="76" y="400" width="52" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="102.0" y="410" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">OPERATE</text>
+<text x="212.0" y="434" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Platform team</text>
+<text x="212.0" y="456" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">every commit, in CI:</text>
+<text x="212.0" y="474" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">a gate, not a meeting</text>
+<rect x="444" y="112" width="312" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="444" y="112" width="312" height="80" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="456" y="124" width="28" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="470.0" y="134" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PRO</text>
+<text x="600.0" y="158" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Does it speak DSP?</text>
+<text x="600.0" y="180" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">probe · 6 cases · no identity</text>
+<rect x="444" y="212" width="312" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="444" y="212" width="312" height="80" rx="6" fill="rgba(195,174,255,0.22)" stroke="#6a4fc9" stroke-width="1.2"/>
+<rect x="456" y="224" width="28" height="14" rx="2" fill="none" stroke="rgba(106,79,201,0.55)" stroke-width="0.8"/>
+<text x="470.0" y="234" fill="#6a4fc9" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">SBX</text>
+<text x="600.0" y="258" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Can it get credentials?</text>
+<text x="600.0" y="280" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">sandbox issuer · 1 case</text>
+<rect x="444" y="312" width="312" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="444" y="312" width="312" height="80" rx="6" fill="rgba(106,168,255,0.16)" stroke="#1f63c4" stroke-width="1.2"/>
+<rect x="456" y="324" width="28" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="470.0" y="334" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">CON</text>
+<text x="600.0" y="358" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Is my provider right?</text>
+<text x="600.0" y="380" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TCK as consumer · 9 cases</text>
+<rect x="444" y="412" width="312" height="80" rx="6" fill="#f7f7f1"/>
+<rect x="444" y="412" width="312" height="80" rx="6" fill="rgba(106,168,255,0.16)" stroke="#1f63c4" stroke-width="1.2"/>
+<rect x="456" y="424" width="28" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="470.0" y="434" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">PRV</text>
+<text x="600.0" y="458" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Is my consumer right?</text>
+<text x="600.0" y="480" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">TCK as provider · 8 cases</text>
+<path d="M 360,172 C 402,172 402,152 442,152" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 360,308 C 402,308 402,252 442,252" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 360,308 C 402,308 402,352 442,352" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 360,444 C 402,444 402,452 442,452" fill="none" stroke="#5f5f5a" stroke-width="1.4" marker-end="url(#arrow)"/>
+<path d="M 756,152 C 822,152 822,300 862,300" fill="none" stroke="#244cff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 756,252 C 822,252 822,300 862,300" fill="none" stroke="#244cff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 756,352 C 822,352 822,300 862,300" fill="none" stroke="#244cff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<path d="M 756,452 C 822,452 822,300 862,300" fill="none" stroke="#244cff" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<rect x="864" y="236" width="272" height="128" rx="6" fill="#f7f7f1"/>
+<rect x="864" y="236" width="272" height="128" rx="6" fill="#244cff" stroke="#244cff" stroke-width="1.2"/>
+<rect x="876" y="248" width="48" height="14" rx="2" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="0.8"/>
+<text x="900.0" y="258" fill="#ffffff" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">REPORT</text>
+<text x="1000.0" y="282" fill="#ffffff" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A verdict with evidence</text>
+<text x="1000.0" y="304" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">pass · fail · skipped</text>
+<text x="1000.0" y="322" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">request, status, response</text>
+<text x="1000.0" y="340" fill="#ffffff" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">secrets redacted</text>
+<rect x="864" y="116" width="272" height="88" rx="6" fill="#f7f7f1"/>
+<rect x="864" y="116" width="272" height="88" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="876" y="128" width="28" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="890.0" y="138" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">WEB</text>
+<text x="1000.0" y="162" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Live conversation</text>
+<text x="1000.0" y="184" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">your connector ⇄ the TCK</text>
+<rect x="864" y="396" width="272" height="104" rx="6" fill="#f7f7f1"/>
+<rect x="864" y="396" width="272" height="104" rx="6" fill="#ffffff" stroke="#000000" stroke-width="1.2"/>
+<rect x="876" y="408" width="24" height="14" rx="2" fill="none" stroke="rgba(0,0,0,0.40)" stroke-width="0.8"/>
+<text x="888.0" y="418" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.12em">CI</text>
+<text x="1000.0" y="442" fill="#000000" font-size="16" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">A file for your pipeline</text>
+<text x="1000.0" y="464" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">markdown · json · junit</text>
+<text x="1000.0" y="482" fill="#5f5f5a" font-size="12" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">exit 0 · 1 · 2</text>
+<path d="M 1000.0,236 V 206" fill="none" stroke="#5f5f5a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<path d="M 1000.0,364 V 394" fill="none" stroke="#5f5f5a" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+<line x1="40" y1="564" x2="1160" y2="564" stroke="rgba(0,0,0,0.12)" stroke-width="0.8"/>
+<text x="40" y="596" fill="#5f5f5a" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.14em">LEGEND</text>
+<rect x="128" y="586" width="20" height="14" rx="3" fill="#6a4fc9"/>
+<text x="168" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Contract and identity</text>
+<rect x="342" y="586" width="20" height="14" rx="3" fill="#1f63c4"/>
+<text x="382" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">Data travels</text>
+<rect x="499" y="586" width="20" height="14" rx="3" fill="#244cff"/>
+<text x="539" y="597" fill="#000000" font-size="11" font-family="'Geist', system-ui, sans-serif">What you read</text>
+<text x="1160" y="597" fill="#5f5f5a" font-size="11" font-family="'Geist', system-ui, sans-serif" text-anchor="end">Not affiliated with Eclipse, IDSA, DSSC or Gaia-X</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

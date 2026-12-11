@@ -125,3 +125,27 @@ The same patterns apply to connectors, data planes and issuers.
 [ARTICLE LINK]
 
 #Kubernetes #ArgoCD #GitOps #DataSpaces #GatewayAPI
+
+---
+
+## 7 · The product — cover `covers/07-the-product.png`
+
+What does a connector interoperability check look like as a product?
+
+Part 7 of the dataspace-tck series steps back from the internals and answers four
+questions a connector team actually asks:
+
+→ Does my connector speak DSP?
+→ Can it get credentials from a data space issuer?
+→ Is my provider right: catalogue, contract, data complete, access revoked?
+→ Is my consumer right, driven end to end?
+
+One guided web, four steps, and a report where every case says what it expected
+and what it saw, with redacted evidence. Markdown for people, JUnit for CI.
+Nothing is stored.
+
+Not an official TCK and not affiliated with Eclipse, IDSA, DSSC or Gaia-X.
+
+[ARTICLE LINK]
+
+#DataSpaces #EclipseEDC #DataspaceProtocol #Interoperability #OpenSource

@@ -55,6 +55,12 @@ COVERS = [
      ["[m]# overlays/prod/kustomization.yaml[/m]", "namespace: dataspace-tck", "images:",
       "  - name: ghcr.io/teo-devops/dataspace-tck", "    newTag: [d]v0.4.0[/d]", "",
       "[m]1 replica · Recreate · TLS on the Gateway[/m]", "[m]only Argo CD writes[/m]"]),
+    ("07-the-product", "Part 7 · The product",
+     "Four questions about your connector, one report",
+     "Who it is for, what a session looks like, and what you take away.",
+     ["[m]# what do you want to check?[/m]", "", "probe      does it speak DSP?",
+      "[c]sandbox[/c]    can it get credentials?", "[d]provider[/d]   is my provider right?",
+      "[d]consumer[/d]   is my consumer right?", "", "[m]→[/m] pass · fail · skipped", "[m]  evidence, secrets redacted[/m]"]),
 ]
 
 
