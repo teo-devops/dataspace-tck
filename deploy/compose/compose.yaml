@@ -1,9 +1,15 @@
 # The online service: a TLS proxy in front, and the binary with no host port.
 #   cp .env.example .env   # with your domain
-#   docker compose up -d --build
+#   docker compose up -d   # builds the image if it is not here; `pull` fetches the published one
 # No -private-network: the guard rejects private addresses, so a visitor cannot
 # use the service to probe the network it runs on.
 name: dataspace-tck
+
+# Rotated logs: neither container may fill the disk. The TCK logs only counts
+# of runs, never their content.
+x-logs: &logs
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
 
 services:
   proxy:
@@ -11,20 +17,35 @@ services:
     environment:
       TCK_DOMAIN: ${TCK_DOMAIN:?}
     ports:
+      - "${TCK_BIND:-0.0.0.0}:${TCK_HTTP_PORT:-80}:80"     # certificate (HTTP-01) and redirect to https
       - "${TCK_BIND:-0.0.0.0}:${TCK_HTTPS_PORT:-443}:443"
     volumes:
       - ./Caddyfile:/etc/caddy/Caddyfile:ro
       - caddy-data:/data
     depends_on: [tck]
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 128m
+    logging: *logs
     restart: unless-stopped
 
   tck:
-    build: {context: ../..}
+    # Pinned to a semver tag; upgrading is changing TCK_VERSION.
+    image: ghcr.io/teo-devops/dataspace-tck:${TCK_VERSION:-v0.4.0}
+    build:
+      context: ../..
+      args: {VERSION: "${TCK_VERSION:-v0.4.0}"}
     # With the port in the URL if it is not 443: the did:web includes it.
     command: [serve, -addr, ":8080", -public, "https://${TCK_DOMAIN:?}${TCK_PUBLIC_PORT:-}", -sandbox]
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
+    # A visitor's run must not take the host down with it.
+    mem_limit: 256m
+    cpus: 1
+    pids_limit: 256
+    logging: *logs
     restart: unless-stopped
 
 volumes:
