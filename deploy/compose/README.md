@@ -10,6 +10,8 @@ cannot host it.
 
 ## Deploy on a free VM (example: Oracle Cloud Always Free)
 
+Step-by-step procedure, operations and incidents: [docs/runbook-oracle.md](../../docs/runbook-oracle.md).
+
 1. **VM**: Ubuntu 24.04, shape `VM.Standard.A1.Flex` (ARM; the image builds for it).
    Upload your SSH public key; no password login.
 2. **Network** (VCN Security List or NSG), ingress only:
