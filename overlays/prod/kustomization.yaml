@@ -19,7 +19,7 @@ resources:
 images:
   - name: ghcr.io/teo-devops/dataspace-tck
     # Fixed semver tag. Upgrading is a one-line PR here.
-    newTag: v0.4.0
+    newTag: v0.5.1
 patches:
   - path: public-service.yaml
 replacements:
