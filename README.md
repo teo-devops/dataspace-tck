@@ -39,7 +39,7 @@ Specifications: [Dataspace Protocol](https://eclipse-dataspace-protocol-base.git
 ## Quick start
 
 ```sh
-docker run --rm -p 8080:8080 ghcr.io/teo-devops/dataspace-tck:v0.4.0 \
+docker run --rm -p 8080:8080 ghcr.io/teo-devops/dataspace-tck:v0.5.1 \
   serve -addr :8080 -no-control -private-network        # a private lab instance
 # open http://localhost:8080
 ```
