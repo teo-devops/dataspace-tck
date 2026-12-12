@@ -27,7 +27,7 @@ spec:
       # THE SERVICE DOMAIN. This is the only place it is written: it is also the
       # TCK's did:web (did:web:<domain>). While it is example.org the CI job
       # `prod-ready` fails and the workload is not registered in Argo CD.
-      hostname: tck.example.org
+      hostname: dataspacetck.eu
       tls:
         mode: Terminate
         certificateRefs:

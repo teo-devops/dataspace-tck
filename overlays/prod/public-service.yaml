@@ -17,7 +17,7 @@ spec:
           args:
             - serve
             - -addr=:8080
-            - -public=https://tck.example.org
+            - -public=https://dataspacetck.eu
             # The test data space issuer, so a company can get credentials
             # without touching its own data space's issuer.
             - -sandbox
