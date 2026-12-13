@@ -16,7 +16,8 @@ Step-by-step procedure, operations and incidents: [docs/runbook-oracle.md](../..
    Upload your SSH public key; no password login.
 2. **Network** (VCN Security List or NSG), ingress only:
    - `80/tcp` and `443/tcp` from `0.0.0.0/0`
-   - `22/tcp` from **your IP only**
+   - `22/tcp` from **your IP only**, and only until private access works: the
+     runbook moves SSH to a Tailscale network and then deletes this rule
 3. **DNS**: an `A` record for your domain to the VM's public IP. The domain *is*
    the TCK's identity (`did:web:<domain>`): keep it stable and protect the account
    that controls it with 2FA.
@@ -54,7 +55,7 @@ its availability and the identity behind the domain. Proportionate measures:
 | Layer | Measure | Where |
 |---|---|---|
 | Application | Anti-SSRF guard (no `-private-network`), proof of DID control, redacted evidence, request bodies capped, `-concurrency 4`, CSP with `frame-ancestors 'none'` | the TCK itself |
-| Network | Only 80/443 open to the world; SSH only from your IP; the TCK's `:8080` never published | cloud firewall + host iptables |
+| Network | Only 80/443 open to the world; SSH only over a Tailscale network, with port 22 closed in the cloud firewall; the TCK's `:8080` never published | cloud firewall + host iptables + Tailscale |
 | Host | SSH keys only, no root login, `unattended-upgrades`, `fail2ban` | VM |
 | Containers | Distroless non-root TCK, read-only filesystem, all capabilities dropped, `no-new-privileges`, memory/CPU/PID limits | `compose.yaml` |
 | Transport | Automatic HTTPS, HSTS, `X-Frame-Options`, `Permissions-Policy`, `nosniff` | `Caddyfile` |

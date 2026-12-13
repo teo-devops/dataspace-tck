@@ -4,23 +4,33 @@ One VM, Docker Compose, Caddy in front. The service is **stateless across
 restarts** (runs live in memory and expire): if the VM is lost, rebuilding it from
 this runbook is the recovery. Nothing needs a backup except `.env`.
 
-This runbook is the operator procedure; the files and the security checklist are in
+The files and the security checklist are in
 [`deploy/compose/README.md`](../deploy/compose/README.md); this runbook is the
 operator's procedure around them.
+
+**No SSH on the internet.** The operator reaches the VM over a private
+[Tailscale](https://tailscale.com) network (a *tailnet*). Port 22 is opened to the
+operator's IP only while the VM is first set up (§2–§5), and closed in §6. From
+then on, the only ports open to the world are 80 and 443, and the operator's IP no
+longer matters.
 
 | | |
 |---|---|
 | Owner | the operator of the public instance |
 | Target | 1 VM, Ubuntu 24.04, home region of the tenancy |
-| Exposed | `80/tcp`, `443/tcp` (world); `22/tcp` (operator's IP only) |
+| Exposed | `80/tcp`, `443/tcp` (world); SSH only over the tailnet |
 | Identity | `did:web:<domain>`: the domain must not change |
 | Time to rebuild | ~20 minutes |
 
 ## 0. Before you start
 
 - A domain or subdomain you control, with 2FA on the account that manages its DNS.
-- An SSH key pair on your machine (`ssh-keygen -t ed25519 -f ~/.ssh/tck-oci`).
-- Your public IP (`curl -s https://ifconfig.me`), for the SSH rule.
+- An SSH key pair on your machine, **with a passphrase**. One personal key for all
+  your servers is easier to manage than one per server:
+  `ssh-keygen -t ed25519 -C personal -f ~/.ssh/personal_ed25519`.
+- A **Tailscale account** with 2FA on the identity provider you sign in with, and
+  Tailscale installed and logged in on your machine (`tailscale status` lists it).
+- Your public IP (`curl -s https://ifconfig.me`), for the temporary SSH rule.
 
 ## 1. Oracle Cloud account
 
@@ -43,10 +53,12 @@ operator's procedure around them.
    |---|---|---|---|
    | `0.0.0.0/0` | TCP | 80 | certificate issuance and redirect to https |
    | `0.0.0.0/0` | TCP | 443 | the service |
-   | `<your IP>/32` | TCP | 22 | SSH (replace the wizard's `0.0.0.0/0` rule) |
+   | `<your IP>/32` | TCP | 22 | SSH for setup only, **removed in §6** (replace the wizard's `0.0.0.0/0` rule) |
 
    Keep the ICMP rules the wizard adds (path MTU). Egress stays open: the TCK has
-   to reach the connectors under test and resolve their `did:web`.
+   to reach the connectors under test and resolve their `did:web`, and Tailscale
+   needs it too. Tailscale needs **no ingress rule**: it connects outwards and
+   traverses NAT on its own.
 
 ## 3. The VM
 
@@ -58,7 +70,7 @@ Compute → Instances → **Create instance**:
 | Image | Canonical Ubuntu 24.04 |
 | Shape | `VM.Standard.A1.Flex` (Ampere), **1 OCPU, 6 GB** — or `VM.Standard.E2.1.Micro` (1 GB) if A1 has no capacity |
 | Network | `tck-vcn`, public subnet, **assign a public IPv4 address** |
-| SSH keys | paste `~/.ssh/tck-oci.pub` |
+| SSH keys | paste `~/.ssh/personal_ed25519.pub` |
 | Boot volume | default size |
 
 Notes:
@@ -85,7 +97,7 @@ Caddy cannot obtain the certificate until it does.
 ## 5. Host setup
 
 ```sh
-ssh -i ~/.ssh/tck-oci ubuntu@<public IP>
+ssh -i ~/.ssh/personal_ed25519 ubuntu@<public IP>
 ```
 
 ```sh
@@ -111,7 +123,51 @@ sudo usermod -aG docker ubuntu && newgrp docker
 Check: from another terminal, `ssh -o PreferredAuthentications=password ubuntu@<IP>`
 must be refused.
 
-## 6. Deploy
+## 6. Private access with Tailscale, then close port 22
+
+Still connected over the public IP:
+
+```sh
+curl -fsSL https://tailscale.com/install.sh | sh
+sudo tailscale up --hostname=tck
+```
+
+`tailscale up` prints a login URL: open it on your machine and approve the VM in
+your tailnet. No auth key is created, so there is nothing to store.
+
+In the Tailscale admin console (Machines → `tck`):
+
+1. **Disable key expiry.** A node's key expires after 180 days by default; on a
+   server that means losing access without warning.
+2. Check that **MagicDNS** is on (DNS tab), so the VM is reachable as `tck`.
+
+On your machine, add the VM to `~/.ssh/config`:
+
+```
+Host tck
+    HostName tck
+    User ubuntu
+    IdentityFile ~/.ssh/personal_ed25519
+    IdentitiesOnly yes
+```
+
+**Check before closing anything:** `ssh tck` must work and `tailscale status` on
+the VM must list your machine. Only then, in the Security List, **delete the
+ingress rule for port 22**. From your machine, `ssh ubuntu@<public IP>` must now
+time out, while `ssh tck` still works.
+
+SSH stays the plain OpenSSH server with your key, carried over the tailnet; Tailscale
+SSH is not used, so access does not depend on Tailscale's own SSH policies. `sshd`
+keeps listening on all interfaces: binding it to the tailnet address alone breaks
+if `tailscaled` starts after it, and the Security List already keeps 22 closed to
+the world.
+
+**Break-glass**, if the tailnet is unreachable (Tailscale outage, node logged out):
+add the `<your IP>/32` rule for port 22 back to the Security List, connect with
+`ssh -i ~/.ssh/personal_ed25519 ubuntu@<public IP>`, fix it, and delete the rule
+again.
+
+## 7. Deploy
 
 ```sh
 git clone https://github.com/teo-devops/dataspace-tck.git
@@ -126,7 +182,7 @@ docker compose ps
 
 If the repository is private, clone with a read-only deploy key instead.
 
-## 7. Verify
+## 8. Verify
 
 ```sh
 curl -I https://<domain>/              # 200; HSTS, CSP, X-Frame-Options, Permissions-Policy
@@ -135,29 +191,33 @@ curl https://<domain>/api/v1/service   # "public": "https://<domain>", sandbox i
 ```
 
 Then, in the browser: run the DSP probe against a public connector and watch the
-cases arrive live. From outside your IP, `nmap -Pn <public IP>` shows only 80 and 443.
+cases arrive live. From outside the tailnet, `nmap -Pn <public IP>` shows only 80
+and 443: no 22.
 
 ## Operations
 
 | Task | Procedure |
 |---|---|
-| Upgrade | set `TCK_VERSION=vX.Y.Z` in `.env`; `docker compose pull && docker compose up -d`; verify (§7) |
+| SSH in | `ssh tck`, from any machine in your tailnet |
+| Upgrade | set `TCK_VERSION=vX.Y.Z` in `.env`; `docker compose pull && docker compose up -d`; verify (§8) |
 | Rollback | set the previous `TCK_VERSION`; same commands |
 | Logs | `docker compose logs --tail 200 tck` (counts of runs only, never their content) |
 | Restart | `docker compose restart tck` — ends runs in progress and **rotates the sandbox issuer key**: credentials it issued stop verifying |
-| Host reboot | containers come back on their own (`restart: unless-stopped`); verify (§7) |
-| Change your SSH IP | edit the port 22 rule in the Security List |
-| Rebuild from scratch | §3 to §7 with the same domain; point DNS at the new IP if it changed |
+| Host reboot | containers and `tailscaled` come back on their own; verify (§8) |
+| A new machine of yours needs access | install Tailscale on it and log in; add the `Host tck` entry and its key to the VM's `authorized_keys` |
+| A machine of yours is lost | remove it from the tailnet (admin console) and its key from `authorized_keys` |
+| Rebuild from scratch | §3 to §8 with the same domain; point DNS at the new IP if it changed; remove the old `tck` machine from the tailnet first, or the new one gets another name |
 
 ## Incidents
 
 | Symptom | Check | Action |
 |---|---|---|
 | Site unreachable | instance state in the console; `dig +short <domain>` | start the instance; fix DNS |
+| `ssh tck` fails | `tailscale status` on your machine; the VM's entry in the admin console (expired? logged out?) | break-glass (§6) |
 | Certificate errors | `docker compose logs proxy` | port 80 reachable from the internet? DNS correct? |
-| Instance gone or stopped | Oracle e-mail about idle reclamation | rebuild (§3–§7); see note below |
+| Instance gone or stopped | Oracle e-mail about idle reclamation | rebuild (§3–§8); see note below |
 | Abuse or a run hogging resources | `docker stats` | `docker compose restart tck`; limits in `compose.yaml` keep the host alive |
-| Suspected compromise | `last`, `journalctl -u ssh`, unknown containers | stop the instance, rebuild from scratch, rotate the SSH key |
+| Suspected compromise | `last`, `journalctl -u ssh`, unknown containers or tailnet machines | stop the instance, remove it from the tailnet, rebuild from scratch, rotate the SSH key |
 
 **Idle reclamation.** Oracle may reclaim Always Free instances that stay idle for 7
 days (95th percentile of CPU and network, and memory on A1, below 20%). A quiet
