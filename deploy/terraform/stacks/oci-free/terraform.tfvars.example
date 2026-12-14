@@ -1,0 +1,13 @@
+# cp terraform.tfvars.example terraform.tfvars   (gitignored)
+region       = "eu-madrid-1"
+tenancy_ocid = "ocid1.tenancy.oc1..CHANGE-ME"
+domain       = "dataspacetck.eu"
+
+# First apply: your IP, so Ansible can reach the host before Tailscale exists.
+#   admin_cidrs = ["203.0.113.7/32"]      (curl -s https://ifconfig.me)
+# Once `ssh tck` works over the tailnet: [] and apply again (port 22 closes).
+admin_cidrs = []
+
+# shape = "VM.Standard.E2.1.Micro"   # if A1 reports "Out of host capacity"
+# availability_domain_index = 1      # or try another availability domain
+# reserve_public_ip = true           # stable IP across rebuilds; check its cost

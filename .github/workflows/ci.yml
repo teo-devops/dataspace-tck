@@ -30,6 +30,19 @@ jobs:
             | tar -xz -C /usr/local/bin kubeconform
       # kubectl ships with the runner and includes kustomize.
       - run: scripts/check-manifests.sh
+  # deploy/: Terraform (fmt, validate, tests with a mocked provider) and the
+  # Ansible syntax. No cloud credentials: nothing here talks to a provider.
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "~1.17"
+          terraform_wrapper: false
+      - name: ansible-core
+        run: pipx install "ansible-core>=2.18,<2.21"
+      - run: make -C deploy check
   # The domain check (`prod-ready`) lives in prod-ready.yml, so that main stays
   # green while overlays/prod still has the example domain.
   imagen:

@@ -1,0 +1,42 @@
+# Docker Engine from Docker's apt repository (no curl | sh), with rotated logs.
+- name: Docker's apt repository
+  ansible.builtin.deb822_repository:
+    name: docker
+    types: [deb]
+    uris: https://download.docker.com/linux/ubuntu
+    suites: ["{{ ansible_distribution_release }}"]
+    components: [stable]
+    architectures: ["{{ 'arm64' if ansible_architecture in ['aarch64', 'arm64'] else 'amd64' }}"]
+    signed_by: https://download.docker.com/linux/ubuntu/gpg
+  register: docker_repo
+
+- name: Docker Engine and Compose
+  ansible.builtin.apt:
+    name: [docker-ce, docker-ce-cli, containerd.io, docker-buildx-plugin, docker-compose-plugin]
+    state: present
+    update_cache: "{{ docker_repo is changed }}"
+
+- name: Daemon defaults (rotated logs, no userland proxy)
+  ansible.builtin.copy:
+    dest: /etc/docker/daemon.json
+    content: "{{ docker_daemon | to_nice_json }}\n"
+    mode: "0644"
+  vars:
+    docker_daemon:
+      log-driver: json-file
+      log-opts: {max-size: "10m", max-file: "3"}
+      userland-proxy: false
+      live-restore: true
+  notify: Restart docker
+
+- name: Docker runs
+  ansible.builtin.service:
+    name: docker
+    state: started
+    enabled: true
+
+- name: The admin user can use Docker
+  ansible.builtin.user:
+    name: "{{ admin_user }}"
+    groups: [docker]
+    append: true

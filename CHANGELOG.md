@@ -1,5 +1,18 @@
 # Changelog
 
+## Unreleased
+
+- `deploy/`: Terraform and Ansible for the online service on a VM. Oracle Cloud
+  Always Free today (`modules/oci-host`, state in Object Storage with locking);
+  a host contract so another cloud is a new module, not a new playbook. Ansible
+  hardens the host, installs Docker and Tailscale, and deploys `deploy/compose`
+  at the pinned tag. CI runs `terraform test` with a mocked provider and the
+  playbook's syntax check.
+- `serve -support-url <https URL>`: shows a «Support the project» link in the web
+  footer and returns it as `support` in `/api/v1/service`. Off by default; only
+  absolute `https://` URLs are accepted. Compose: `TCK_SUPPORT_URL`. Funding
+  strategy: [`docs/funding.md`](docs/funding.md).
+
 ## v0.4.0 — first public release
 
 - Everything users see is in English: CLI, JSON API, web, reports, plans and docs.

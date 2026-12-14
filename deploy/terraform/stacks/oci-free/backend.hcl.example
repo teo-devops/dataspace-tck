@@ -1,0 +1,7 @@
+# cp backend.hcl.example backend.hcl   (gitignored) — or paste the output of
+# stacks/oci-state (`terraform output -raw backend_config`).
+bucket              = "tck-tfstate"
+namespace           = "CHANGE-ME"
+region              = "eu-madrid-1"
+key                 = "dataspace-tck/oci-free.tfstate"
+config_file_profile = "DEFAULT"

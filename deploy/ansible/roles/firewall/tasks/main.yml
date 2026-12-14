@@ -1,0 +1,25 @@
+# Oracle's Ubuntu images ship iptables rules that reject everything but SSH
+# (runbook §5). Other clouds filter in their security groups and leave the host
+# open, so this role only acts where those rules exist.
+- name: Persistent iptables rules present? (OCI images)
+  ansible.builtin.stat:
+    path: /etc/iptables/rules.v4
+  register: fw_rules
+
+- name: Allow 80 and 443 before the image's REJECT rule
+  ansible.builtin.iptables:
+    chain: INPUT
+    action: insert
+    rule_num: "5"
+    protocol: tcp
+    destination_ports: ["80", "443"]
+    ctstate: [NEW]
+    jump: ACCEPT
+    comment: dataspace-tck http/https
+  when: fw_rules.stat.exists
+  notify: Save iptables
+
+- name: Note for hosts without host firewall rules
+  ansible.builtin.debug:
+    msg: "No /etc/iptables/rules.v4 on this host ({{ host_provider | default('generic') }}): the cloud's firewall is the only filter. Make sure it allows only 80 and 443."
+  when: not fw_rules.stat.exists

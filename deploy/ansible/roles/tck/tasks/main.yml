@@ -1,0 +1,115 @@
+# The service with deploy/compose at the pinned tag: the same files the runbook
+# uses by hand. The published image is pulled if readable; otherwise Compose
+# builds it from the checked-out source.
+- name: A domain is set
+  ansible.builtin.assert:
+    that: tck_domain is defined and tck_domain | length > 0
+    fail_msg: "tck_domain is empty: set it in the inventory (Terraform's domain variable)."
+
+# archive (default): `git archive` of the tag on this machine, copied over. The
+# host needs no GitHub credentials, which matters while the repository is private.
+# clone: the host clones the public repository itself.
+- name: Source archive of {{ tck_version }} (on this machine)
+  ansible.builtin.command:
+    argv: [git, -C, "{{ playbook_dir }}/../..", archive, --format=tar.gz,
+           "--output={{ tck_archive }}", "{{ tck_version }}"]
+  delegate_to: localhost
+  become: false
+  run_once: true
+  changed_when: false
+  when: tck_source == 'archive'
+
+- name: Source directory
+  ansible.builtin.file:
+    path: "{{ tck_dir }}"
+    state: directory
+    mode: "0755"
+
+- name: Version already deployed
+  ansible.builtin.slurp:
+    src: "{{ tck_dir }}/.deployed-version"
+  register: tck_deployed
+  failed_when: false
+
+- name: Unpack the source when the version changes
+  register: tck_unpacked
+  ansible.builtin.unarchive:
+    src: "{{ tck_archive }}"
+    dest: "{{ tck_dir }}"
+  when:
+    - tck_source == 'archive'
+    - (tck_deployed.content | default('') | b64decode | trim) != tck_version
+
+- name: Clone the source
+  ansible.builtin.git:
+    repo: "{{ tck_repo }}"
+    dest: "{{ tck_dir }}"
+    version: "{{ tck_version }}"
+    depth: 1
+    force: true
+  when: tck_source == 'clone'
+
+- name: Record the deployed version
+  ansible.builtin.copy:
+    dest: "{{ tck_dir }}/.deployed-version"
+    content: "{{ tck_version }}\n"
+    mode: "0644"
+
+- name: Compose settings
+  ansible.builtin.template:
+    src: env.j2
+    dest: "{{ tck_dir }}/deploy/compose/.env"
+    mode: "0600"
+  register: tck_env
+
+- name: Published image, if readable
+  ansible.builtin.command: docker compose pull tck
+  args:
+    chdir: "{{ tck_dir }}/deploy/compose"
+  register: tck_pull
+  changed_when: "'Pulled' in tck_pull.stderr"
+  failed_when: false
+
+- name: Image present?
+  ansible.builtin.command: docker image inspect ghcr.io/teo-devops/dataspace-tck:{{ tck_version }}
+  register: tck_image
+  changed_when: false
+  failed_when: false
+
+# Only when the image could not be pulled, and it is missing or the source
+# changed: a second run with nothing new builds nothing.
+- name: Build the image here (a few minutes on A1)
+  ansible.builtin.command: docker compose build tck
+  args:
+    chdir: "{{ tck_dir }}/deploy/compose"
+  when: tck_pull.rc != 0 and (tck_image.rc != 0 or tck_unpacked is changed)
+  changed_when: true
+
+- name: Up
+  ansible.builtin.command: docker compose up -d --wait --wait-timeout 300
+  args:
+    chdir: "{{ tck_dir }}/deploy/compose"
+  register: tck_up
+  changed_when: "'Started' in tck_up.stderr or 'Recreate' in tck_up.stderr or 'Created' in tck_up.stderr"
+
+- name: The TCK answers behind the proxy
+  ansible.builtin.command: docker compose exec -T proxy wget -qO- http://tck:8080/healthz
+  args:
+    chdir: "{{ tck_dir }}/deploy/compose"
+  register: tck_health
+  changed_when: false
+  retries: 10
+  delay: 3
+  until: tck_health.rc == 0
+
+- name: Public check (DNS and certificate), when asked with tck_check_public=true
+  ansible.builtin.uri:
+    url: https://{{ tck_domain }}/healthz
+    return_content: true
+  delegate_to: localhost
+  become: false
+  when: tck_check_public | default(false) | bool
+  register: tck_public
+  retries: 20
+  delay: 15
+  until: tck_public.status == 200

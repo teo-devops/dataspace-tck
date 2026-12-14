@@ -1,0 +1,19 @@
+# Small shapes (E2.1.Micro has 1 GB) cannot build the image without swap.
+- name: Swap file
+  when: ansible_memtotal_mb < 2048 and ansible_swaptotal_mb == 0
+  block:
+    - name: Allocate /swapfile
+      ansible.builtin.command: fallocate -l {{ swap_size_mb }}M /swapfile
+      args:
+        creates: /swapfile
+    - name: Permissions
+      ansible.builtin.file:
+        path: /swapfile
+        mode: "0600"
+    - name: Format and enable
+      ansible.builtin.shell: mkswap /swapfile && swapon /swapfile
+      changed_when: true
+    - name: Enabled at boot
+      ansible.builtin.lineinfile:
+        path: /etc/fstab
+        line: /swapfile none swap sw 0 0
