@@ -22,6 +22,10 @@ longer matters.
 | Identity | `did:web:<domain>`: the domain must not change |
 | Time to rebuild | ~20 minutes |
 
+> **Automated version:** [`deploy/`](../deploy/README.md) does §2 to §8 with
+> Terraform and Ansible, and can rebuild or move the host to another cloud. This
+> runbook stays as the manual path and explains each piece.
+
 ## 0. Before you start
 
 - A domain or subdomain you control, with 2FA on the account that manages its DNS.

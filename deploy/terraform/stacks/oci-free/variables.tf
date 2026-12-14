@@ -1,0 +1,51 @@
+variable "region" {
+  description = "Your home region (Always Free compute only exists there), e.g. eu-madrid-1."
+  type        = string
+}
+
+variable "config_file_profile" {
+  description = "Profile in ~/.oci/config. API keys or a session token (oci session authenticate) both work."
+  type        = string
+  default     = "DEFAULT"
+}
+
+variable "tenancy_ocid" {
+  type = string
+}
+
+variable "compartment_ocid" {
+  description = "Defaults to the tenancy (root compartment) when empty."
+  type        = string
+  default     = ""
+}
+
+variable "ssh_public_key_path" {
+  type    = string
+  default = "~/.ssh/personal_ed25519.pub"
+}
+
+variable "admin_cidrs" {
+  description = "Your IP/32 for the first Ansible run; [] afterwards (SSH over Tailscale)."
+  type        = list(string)
+  default     = []
+}
+
+variable "shape" {
+  type    = string
+  default = "VM.Standard.A1.Flex"
+}
+
+variable "availability_domain_index" {
+  type    = number
+  default = 0
+}
+
+variable "reserve_public_ip" {
+  type    = bool
+  default = false
+}
+
+variable "domain" {
+  description = "Public domain of the service; only used for outputs and the inventory."
+  type        = string
+}

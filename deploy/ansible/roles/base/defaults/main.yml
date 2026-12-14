@@ -1,0 +1,2 @@
+base_extra_ca_certs: []
+base_allow_reboot: true

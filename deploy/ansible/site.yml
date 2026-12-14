@@ -1,0 +1,12 @@
+# The whole host: ansible-playbook site.yml   (or `make configure` in deploy/)
+# Idempotent: a second run changes nothing. Tags: base, firewall, docker, tailscale, tck.
+- name: dataspace-tck host
+  hosts: all
+  become: true
+  roles:
+    - {role: base, tags: [base]}
+    - {role: swap, tags: [base]}
+    - {role: firewall, tags: [firewall]}
+    - {role: docker, tags: [docker]}
+    - {role: tailscale, tags: [tailscale], when: tailscale_enabled | bool}
+    - {role: tck, tags: [tck]}

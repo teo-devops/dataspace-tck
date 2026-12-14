@@ -20,6 +20,7 @@ import (
 	"io/fs"
 	"log/slog"
 	"net/http"
+	"net/url"
 	"strconv"
 	"sync"
 	"time"
@@ -48,6 +49,21 @@ type Opciones struct {
 	SinControl  bool          // no exigir prueba de control del DID (solo despliegues propios)
 	DIDHTTP     bool          // did:web sobre http (laboratorio)
 	Busqueda    string        // dominio de busqueda para nombres cortos (laboratorio)
+	Apoyo       string        // URL https para apoyar el proyecto; vacia, la web no muestra el enlace
+}
+
+// ValidaApoyo acepta solo una URL https absoluta, sin credenciales: la web la
+// pone tal cual en un enlace, y un esquema como javascript: o http: no debe
+// llegar nunca a la pagina.
+func ValidaApoyo(u string) error {
+	if u == "" {
+		return nil
+	}
+	p, err := url.Parse(u)
+	if err != nil || p.Scheme != "https" || p.Host == "" || p.User != nil {
+		return fmt.Errorf("-support-url must be an absolute https:// URL without credentials, got %q", u)
+	}
+	return nil
 }
 
 type ejecucion struct {
@@ -254,6 +270,9 @@ func (s *Servidor) lanza(w http.ResponseWriter, r *http.Request) {
 // servicio: lo que una empresa necesita saber antes de empezar.
 func (s *Servidor) servicio(w http.ResponseWriter, _ *http.Request) {
 	out := map[string]any{"public": s.op.Publica, "proof_of_control": !s.op.SinControl, "version": motor.Version}
+	if s.op.Apoyo != "" {
+		out["support"] = s.op.Apoyo
+	}
 	// Lo que un plan de este despliegue tiene que llevar para llegar a los
 	// conectores: la UI lo anade sola en vez de pedirselo a la persona.
 	if s.op.DIDHTTP || s.op.Busqueda != "" {

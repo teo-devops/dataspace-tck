@@ -108,3 +108,44 @@ func TestPaginaSinScriptInline(t *testing.T) {
 		res.Body.Close()
 	}
 }
+
+// El enlace de apoyo: solo https, y solo aparece en /api/v1/service si se configura.
+func TestApoyo(t *testing.T) {
+	for u, ok := range map[string]bool{
+		"":                                    true,
+		"https://github.com/sponsors/someone": true,
+		"https://liberapay.com/someone":       true,
+		"http://example.org/donate":           false,
+		"javascript:alert(1)":                 false,
+		"https://user:pass@example.org/":      false,
+		"/donate":                             false,
+		"https://":                            false,
+	} {
+		if err := ValidaApoyo(u); (err == nil) != ok {
+			t.Errorf("ValidaApoyo(%q) = %v, quiero ok=%v", u, err, ok)
+		}
+	}
+	for _, apoyo := range []string{"", "https://liberapay.com/someone"} {
+		s := Nuevo(Opciones{Retencion: time.Minute, Concurrente: 1, Duracion: time.Minute, Apoyo: apoyo})
+		srv := httptest.NewServer(s.Rutas())
+		res, err := http.Get(srv.URL + "/api/v1/service")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var out map[string]any
+		_ = json.NewDecoder(res.Body).Decode(&out)
+		res.Body.Close()
+		srv.Close()
+		got, esta := out["support"]
+		if apoyo == "" && esta {
+			t.Errorf("sin -support-url, la API no debe llevar support: %v", got)
+		}
+		if apoyo != "" && got != apoyo {
+			t.Errorf("support = %v, quiero %q", got, apoyo)
+		}
+	}
+	pagina, _ := web.ReadFile("web/index.html")
+	if !regexp.MustCompile(`<a id="apoyo"[^>]*\shidden[\s>]`).Match(pagina) {
+		t.Error("el enlace #apoyo debe estar oculto en el HTML hasta que la API lo active")
+	}
+}

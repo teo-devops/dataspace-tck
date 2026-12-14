@@ -1,0 +1,54 @@
+# Tailscale from its apt repository. Joining needs an auth key in the
+# environment (TS_AUTHKEY), created tagged with tag:cloud and not reusable: it is
+# used once, never written to disk, and hidden from the logs.
+- name: Tailscale's apt repository
+  ansible.builtin.deb822_repository:
+    name: tailscale
+    types: [deb]
+    uris: https://pkgs.tailscale.com/stable/ubuntu
+    suites: ["{{ ansible_distribution_release }}"]
+    components: [main]
+    signed_by: https://pkgs.tailscale.com/stable/ubuntu/{{ ansible_distribution_release }}.noarmor.gpg
+  register: ts_repo
+
+- name: Tailscale
+  ansible.builtin.apt:
+    name: tailscale
+    state: present
+    update_cache: "{{ ts_repo is changed }}"
+
+- name: tailscaled runs
+  ansible.builtin.service:
+    name: tailscaled
+    state: started
+    enabled: true
+
+- name: Tailnet state
+  ansible.builtin.command: tailscale status --json
+  register: ts_status
+  changed_when: false
+  failed_when: false
+
+- name: Join the tailnet
+  ansible.builtin.command:
+    argv:
+      - tailscale
+      - up
+      - --auth-key={{ lookup('ansible.builtin.env', 'TS_AUTHKEY') }}
+      - --hostname={{ tailscale_hostname }}
+      - --advertise-tags={{ tailscale_tags | join(',') }}
+  no_log: true
+  when:
+    - (ts_status.stdout | default('{}') | from_json).BackendState | default('') != 'Running'
+    - lookup('ansible.builtin.env', 'TS_AUTHKEY') | length > 0
+  changed_when: true
+
+- name: Not joined and no TS_AUTHKEY
+  ansible.builtin.debug:
+    msg: >-
+      Tailscale is installed but not logged in. Either run again with
+      TS_AUTHKEY=tskey-... (tagged tag:cloud), or on the host: sudo tailscale up
+      --hostname={{ tailscale_hostname }} and approve the login URL.
+  when:
+    - (ts_status.stdout | default('{}') | from_json).BackendState | default('') != 'Running'
+    - lookup('ansible.builtin.env', 'TS_AUTHKEY') | length == 0

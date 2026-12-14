@@ -1,0 +1,11 @@
+# Terraform: state, plans, providers and your values never go to git.
+.terraform/
+*.tfstate
+*.tfstate.*
+tfplan
+terraform.tfvars
+backend.hcl
+# Ansible: the generated inventory has your host's IP.
+ansible/inventory/hosts.yml
+# Modules take the provider version from the stack that calls them.
+terraform/modules/*/.terraform.lock.hcl
