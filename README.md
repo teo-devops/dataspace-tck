@@ -162,6 +162,13 @@ Issues and pull requests are welcome, especially drivers for other connector
 families. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`AGENTS.md`](AGENTS.md)
 first. Security issues: [`SECURITY.md`](SECURITY.md).
 
+## Support
+
+The TCK is free to use and stays that way. If it saves your team time, you can
+fund the server and the work of keeping up with DSP and DCP through
+[GitHub Sponsors](https://github.com/sponsors/teo-devops). Funding does not buy
+changes to what the TCK checks; see [`docs/funding.md`](docs/funding.md).
+
 ## License
 
 [Apache-2.0](LICENSE). See [`NOTICE`](NOTICE).

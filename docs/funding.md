@@ -44,6 +44,10 @@ the case still goes into the open repository under the same rules (AGENTS.md §4
 
 ## Switching it on
 
+The link is already wired into `overlays/prod`, the Ansible defaults and the
+README, pointing at `https://github.com/sponsors/teo-devops`. Merge that change
+only once step 1 is done: until then the URL redirects to the GitHub profile.
+
 1. **GitHub Sponsors**: <https://github.com/sponsors> → join as an individual →
    payout account, tax form, profile text. Suggested tiers: three small monthly
    amounts (for example 3, 10 and 50), each with a short sentence on
