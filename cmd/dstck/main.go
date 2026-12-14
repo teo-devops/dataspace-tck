@@ -209,10 +209,15 @@ func serve(args []string) int {
 	sinControl := booleano(fs, "no-control", "sin-control", "do not require proof of DID control (only in your own deployments)")
 	didHTTP := fs.Bool("did-http", false, "resolve did:web over http (lab)")
 	busqueda := texto(fs, "search-domain", "dominio-busqueda", "", "search domain for short host names (lab, e.g. a namespace)")
+	apoyo := fs.String("support-url", "", "https URL of a donation or sponsorship page; the web shows a «Support the project» link only when set")
 	fs.Parse(args)
+	if err := servidor.ValidaApoyo(*apoyo); err != nil {
+		slog.Error("flags", "error", err)
+		return 2
+	}
 	red.Configura(*privada)
 	s := servidor.Nuevo(servidor.Opciones{Retencion: *retencion, Concurrente: *concurrente, Duracion: 10 * time.Minute,
-		Publica: *publica, Sandbox: *sbx, SinControl: *sinControl, DIDHTTP: *didHTTP, Busqueda: *busqueda})
+		Publica: *publica, Sandbox: *sbx, SinControl: *sinControl, DIDHTTP: *didHTTP, Busqueda: *busqueda, Apoyo: *apoyo})
 	srv := &http.Server{Addr: *dir, Handler: s.Rutas(), ReadHeaderTimeout: 10 * time.Second}
 	slog.Info("dataspace-tck listening", "addr", *dir, "version", motor.Version, "private_network", *privada)
 	if err := srv.ListenAndServe(); err != nil {

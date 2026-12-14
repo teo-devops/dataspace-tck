@@ -959,6 +959,10 @@ async function arranca() {
   } catch (e) {
     estado.errorServicio = e.message;
   }
+  // Enlace de apoyo: solo si el despliegue lo configura (-support-url). El
+  // servidor ya exige https, y aqui se comprueba otra vez antes de usarlo.
+  const apoyo = estado.servicio && estado.servicio.support;
+  if (typeof apoyo === "string" && apoyo.startsWith("https://")) { $("#apoyo").href = apoyo; $("#apoyo").hidden = false; }
   pintaServicio();
   pintaIsla();
   pintaModos();
