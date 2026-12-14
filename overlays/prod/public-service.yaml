@@ -21,6 +21,8 @@ spec:
             # The test data space issuer, so a company can get credentials
             # without touching its own data space's issuer.
             - -sandbox
+            # The «Support the project» link in the web footer.
+            - -support-url=https://github.com/sponsors/teo-devops
           resources:
             requests: {cpu: 100m, memory: 64Mi}
             limits: {memory: 512Mi}
