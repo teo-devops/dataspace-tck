@@ -1,7 +1,7 @@
 # Defaults for every host. Override in the inventory or with -e.
 
 # --- the service --------------------------------------------------------------
-tck_version: v0.5.1                     # git tag checked out and image tag
+tck_version: v0.5.2                     # git tag checked out and image tag
 tck_repo: https://github.com/teo-devops/dataspace-tck.git
 tck_source: archive                     # archive | clone (clone needs a public repo)
 tck_archive: /tmp/dataspace-tck-{{ tck_version }}.tar.gz   # on this machine, for archive

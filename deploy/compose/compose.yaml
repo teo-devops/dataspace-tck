@@ -32,10 +32,10 @@ services:
 
   tck:
     # Pinned to a semver tag; upgrading is changing TCK_VERSION.
-    image: ghcr.io/teo-devops/dataspace-tck:${TCK_VERSION:-v0.5.1}
+    image: ghcr.io/teo-devops/dataspace-tck:${TCK_VERSION:-v0.5.2}
     build:
       context: ../..
-      args: {VERSION: "${TCK_VERSION:-v0.5.1}"}
+      args: {VERSION: "${TCK_VERSION:-v0.5.2}"}
     # With the port in the URL if it is not 443: the did:web includes it.
     # -support-url: empty hides the «Support the project» link (docs/funding.md).
     command: [serve, -addr, ":8080", -public, "https://${TCK_DOMAIN:?}${TCK_PUBLIC_PORT:-}", -sandbox, "-support-url=${TCK_SUPPORT_URL:-}"]
