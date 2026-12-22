@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## v0.5.2
+
+- The published image is multi-architecture: `linux/amd64` and `linux/arm64`
+  (Oracle A1, Raspberry Pi, Apple silicon).
+- `deploy/`: `auth` variable for OCI session tokens; `make inventory` refuses to
+  leave an empty inventory.
 - `deploy/`: Terraform and Ansible for the online service on a VM. Oracle Cloud
   Always Free today (`modules/oci-host`, state in Object Storage with locking);
   a host contract so another cloud is a new module, not a new playbook. Ansible
@@ -12,6 +18,16 @@
   footer and returns it as `support` in `/api/v1/service`. Off by default; only
   absolute `https://` URLs are accepted. Compose: `TCK_SUPPORT_URL`. Funding
   strategy: [`docs/funding.md`](docs/funding.md).
+
+## v0.5.1
+
+- Web: the blog's brand, a cover-style header and author links in the footer.
+
+## v0.5.0
+
+- Web redesigned around the two endpoints, with self-hosted fonts.
+- `deploy/compose` hardened for a small VM, security headers aligned, and a
+  runbook for Oracle Cloud Always Free.
 
 ## v0.4.0 — first public release
 

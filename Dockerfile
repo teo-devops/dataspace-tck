@@ -1,10 +1,12 @@
 # Minimal image: one static binary, no shell, no root user.
-FROM golang:1.26-alpine AS build
+# Built on the native platform and cross-compiled: no emulation for arm64.
+FROM --platform=$BUILDPLATFORM golang:1.26-alpine AS build
 WORKDIR /src
 COPY go.mod ./
 COPY . .
 ARG VERSION=dev
-RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X github.com/teo-devops/dataspace-tck/internal/motor.Version=${VERSION}" -o /dstck ./cmd/dstck
+ARG TARGETOS TARGETARCH
+RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -trimpath -ldflags "-s -w -X github.com/teo-devops/dataspace-tck/internal/motor.Version=${VERSION}" -o /dstck ./cmd/dstck
 
 FROM gcr.io/distroless/static-debian12:nonroot
 COPY --from=build /dstck /dstck
