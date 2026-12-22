@@ -1,0 +1,6 @@
+# Who may reach SSH, only on hosts where this role owns the firewall (every
+# provider but OCI, whose security list does it from Terraform):
+#   [any]                       keys only, plus fail2ban
+#   [203.0.113.7/32, …]         those addresses, and the tailnet
+#   []                          the tailnet only
+firewall_ssh_from: [any]

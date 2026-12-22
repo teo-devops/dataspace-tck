@@ -18,10 +18,12 @@ terraform/                         one job: a reachable Ubuntu host with a firew
   modules/oci-host/                VCN, subnet, security list, instance (+ reserved IP)
   stacks/oci-state/                once: the Object Storage bucket for state
   stacks/oci-free/                 the host, with state in that bucket
+  stacks/oci-guardrails/           tenancy quotas: only free resources can be created
 ansible/                           one job: turn any such host into the service
   roles/base       updates, unattended-upgrades, fail2ban, SSH keys only, extra CAs
   roles/swap       swap on hosts with < 2 GB (E2.1.Micro), or the image build fails
-  roles/firewall   OCI images only: 80/443 before their iptables REJECT rule
+  roles/firewall   OCI images: 80/443 before their iptables REJECT rule;
+                   any other host: its own nftables table (80, 443, SSH)
   roles/docker     Docker Engine + Compose from Docker's apt repository, rotated logs
   roles/tailscale  Tailscale from its apt repository; joins with TS_AUTHKEY, tag:cloud
   roles/tck        deploy/compose at the pinned tag: pull the image or build it here
@@ -31,8 +33,8 @@ The line between the two is the **host contract**: Terraform hands Ansible a
 public IP, an SSH user and a provider name; Ansible needs nothing else. That line
 is what makes a migration cheap:
 
-- **Nothing cloud-specific in Ansible** except one role that checks for a file
-  before acting (`firewall`), and reads `host_provider` only for a message.
+- **Nothing cloud-specific in Ansible** except one role that looks at the host
+  before acting (`firewall`). No role reads the provider's name.
 - **Nothing configured in Terraform** beyond the first boot: no software, no
   service files. Rebuilding is `apply` + `configure`.
 - **No state on the host.** The TCK keeps nothing between runs (AGENTS.md §1);
@@ -113,8 +115,45 @@ plan apply`, `make configure` over the public IP, then back to `[]`.
 4. Ansible: nothing, unless the image has a quirk like OCI's iptables rules. Then
    a role that detects the quirk, never one that asks which cloud it is.
 
-A machine at home or any existing VM skips Terraform: copy
-`ansible/inventory/hosts.example.yml` to `hosts.yml`, fill it in, `make configure`.
+A VPS bought by hand, a machine at home or any existing server skips Terraform:
+see the next section.
+
+## Moving to another provider
+
+The TCK keeps nothing, so moving is building the new host and pointing DNS at it.
+The old one keeps serving until then.
+
+```sh
+make existing HOST=<new IP> DOMAIN=dataspacetck.eu   # Ubuntu 22.04+, a user with sudo
+make configure                                       # the same playbook as on Oracle
+make verify ARGS=--pre-dns                           # ports and redirect, before DNS
+# change the A record, wait for it, and then:
+make verify                                          # certificate, version, headers
+```
+
+Then remove the old host (`make destroy` for the Oracle one). To go back, restore
+`ansible/inventory/hosts.yml.previous` and the A record.
+
+Outside OCI there may be no firewall in front of the server, so the `firewall`
+role gives it one. `SSH_FROM='["203.0.113.7/32"]'` limits SSH; the default is
+anywhere, with keys only and fail2ban. If the rules would keep you out, the role
+puts the previous ones back and fails.
+
+## Not paying by accident (Oracle)
+
+| Layer | What it does | Where |
+|---|---|---|
+| `paid_until` | A shape outside Always Free is refused without a date; from that day OCI's Resource Scheduler stops the instance every morning (05:00 UTC) | `modules/oci-host/cost-guard.tf` |
+| Quotas | Nothing but Always Free compute and 200 GB of disk can be created; no load balancers or databases | `make guardrails-plan guardrails-apply` |
+| Budget | E-mail when the month reaches the amount. It warns, it does not stop anything | by hand, runbook §1 |
+
+- The stop goes through OCI's API and does not depend on your computer. A
+  shutdown from inside the VM would keep billing.
+- Quotas do not stop what already runs. With them at zero, a paid instance that
+  was stopped cannot be created again: to do it on purpose,
+  `make guardrails-plan ARGS="-var allow_paid_e5=true"`.
+- They cover compute, block storage, load balancers and databases, not every OCI
+  service. The guarantee against charges is not upgrading a trial account.
 
 ## What was validated, and how
 
@@ -136,8 +175,12 @@ A machine at home or any existing VM skips Terraform: copy
   answered **before** the rule too, because ports published by Docker go
   through DNAT and `FORWARD`, not `INPUT`. The rule stays for anything that is
   not behind Docker.
+- The host firewall on an **Ubuntu 24.04 VM (QEMU) without OCI's rules**: a port
+  opened on the host is not reachable, the service is, both survive a reboot, a
+  second run changes nothing, and rules that shut SSH out are undone.
 - **Against a real OCI tenancy** (eu-madrid-1, December 2026): the state bucket
   with its lock, the network and the security list were created, and a change to
-  `admin_cidrs` was applied. **The instance is still pending**: 416 attempts over
-  two days, on A1.Flex and E2.1.Micro, ended in *Out of host capacity*. The
-  playbook has therefore not run on a real OCI host yet.
+  `admin_cidrs` was applied. A1.Flex and E2.1.Micro had no capacity (more than
+  400 attempts), so the host is an E5.Flex paid by the trial credit, configured by
+  the playbook and serving <https://dataspacetck.eu>. Its scheduled stop was
+  brought forward once to see it work: OCI stopped the instance.

@@ -1,6 +1,8 @@
-# Oracle's Ubuntu images ship iptables rules that reject everything but SSH
-# (runbook §5). Other clouds filter in their security groups and leave the host
-# open, so this role only acts where those rules exist.
+# Two kinds of host, told apart by what is on them and not by the cloud's name:
+#   - iptables rules shipped by the image (OCI): they reject all but SSH, and
+#     the security list in Terraform is the outer filter. Open 80/443 in them.
+#   - anything else (a VPS, a machine at home): there may be no filter in front,
+#     so the host gets its own.
 - name: Persistent iptables rules present? (OCI images)
   ansible.builtin.stat:
     path: /etc/iptables/rules.v4
@@ -19,7 +21,6 @@
   when: fw_rules.stat.exists
   notify: Save iptables
 
-- name: Note for hosts without host firewall rules
-  ansible.builtin.debug:
-    msg: "No /etc/iptables/rules.v4 on this host ({{ host_provider | default('generic') }}): the cloud's firewall is the only filter. Make sure it allows only 80 and 443."
+- name: Host firewall
+  ansible.builtin.import_tasks: host.yml
   when: not fw_rules.stat.exists
