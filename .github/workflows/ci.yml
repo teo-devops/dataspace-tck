@@ -30,6 +30,8 @@ jobs:
             | tar -xz -C /usr/local/bin kubeconform
       # kubectl ships with the runner and includes kustomize.
       - run: scripts/check-manifests.sh
+      # The manifests can be valid and the pinned image still refuse their flags.
+      - run: scripts/check-prod-image.sh
   # deploy/: Terraform (fmt, validate, tests with a mocked provider) and the
   # Ansible syntax. No cloud credentials: nothing here talks to a provider.
   deploy:

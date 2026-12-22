@@ -1,6 +1,6 @@
 # The TCK against dsgen's `demo` MVP: like overlays/kind, with its search domain.
 #
-#   docker tag ghcr.io/teo-devops/dataspace-tck:v0.5.1 dataspace-tck:dev
+#   docker tag ghcr.io/teo-devops/dataspace-tck:v0.5.2 dataspace-tck:dev
 #   kind load docker-image dataspace-tck:dev --name demo
 #   kubectl --context kind-demo apply -k overlays/kind-demo
 #
