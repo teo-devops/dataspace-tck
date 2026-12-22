@@ -11,5 +11,9 @@ admin_cidrs = []
 # config_file_profile = "DEFAULT"     # profile in ~/.oci/config: check whose tenancy it is
 # auth = "SecurityToken"             # with a profile from `oci session authenticate`
 # shape = "VM.Standard.E2.1.Micro"   # if A1 reports "Out of host capacity"
+# A shape outside Always Free is refused without the day OCI must stop it:
+# shape = "VM.Standard.E5.Flex"
+# memory_gb = 2
+# paid_until = "2027-01-05"
 # availability_domain_index = 1      # or try another availability domain
 # reserve_public_ip = true           # stable IP across rebuilds; check its cost

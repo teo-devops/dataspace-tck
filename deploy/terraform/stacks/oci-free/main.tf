@@ -21,7 +21,8 @@ module "host" {
   compartment_ocid          = local.compartment
   shape                     = var.shape
   ocpus                     = 1
-  memory_gb                 = 6
+  memory_gb                 = var.memory_gb
+  paid_until                = var.paid_until
   availability_domain_index = var.availability_domain_index
   reserve_public_ip         = var.reserve_public_ip
 }

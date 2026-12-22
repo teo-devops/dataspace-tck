@@ -45,6 +45,18 @@ variable "shape" {
   default = "VM.Standard.A1.Flex"
 }
 
+variable "memory_gb" {
+  description = "Memory in GB for a Flex shape. Lower it on a paid shape such as VM.Standard.E5.Flex."
+  type        = number
+  default     = 6
+}
+
+variable "paid_until" {
+  description = "Required for a shape outside Always Free: day (YYYY-MM-DD) from which OCI stops it."
+  type        = string
+  default     = ""
+}
+
 variable "availability_domain_index" {
   type    = number
   default = 0

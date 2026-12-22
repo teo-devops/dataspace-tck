@@ -74,6 +74,16 @@ variable "memory_gb" {
   default     = 6
 }
 
+variable "paid_until" {
+  description = "Required for a shape outside Always Free: day (YYYY-MM-DD, 05:00 UTC) from which OCI stops the instance. Ignored by free shapes."
+  type        = string
+  default     = ""
+  validation {
+    condition     = var.paid_until == "" || (can(regex("^\\d{4}-\\d{2}-\\d{2}$", var.paid_until)) && can(timeadd("${var.paid_until}T00:00:00Z", "0h")))
+    error_message = "paid_until must be a date such as 2027-01-05."
+  }
+}
+
 variable "availability_domain_index" {
   description = "Which availability domain (0-based). Change it when one reports 'Out of host capacity'."
   type        = number
