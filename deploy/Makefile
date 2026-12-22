@@ -42,7 +42,9 @@ apply:
 
 inventory:
 	@mkdir -p ansible/inventory
-	@$(TF) output -raw ansible_inventory > ansible/inventory/hosts.yml
+	@# Through a pipe: Terraform 1.17 (snap) writes nothing when -raw goes straight to a file.
+	@$(TF) output -raw ansible_inventory | cat > ansible/inventory/hosts.yml
+	@test -s ansible/inventory/hosts.yml || { echo "✗ empty inventory: is the host created? (terraform output)"; exit 1; }
 	@echo "✓ ansible/inventory/hosts.yml"; cat ansible/inventory/hosts.yml
 
 configure:

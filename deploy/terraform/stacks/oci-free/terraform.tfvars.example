@@ -8,6 +8,8 @@ domain       = "dataspacetck.eu"
 # Once `ssh tck` works over the tailnet: [] and apply again (port 22 closes).
 admin_cidrs = []
 
+# config_file_profile = "DEFAULT"     # profile in ~/.oci/config: check whose tenancy it is
+# auth = "SecurityToken"             # with a profile from `oci session authenticate`
 # shape = "VM.Standard.E2.1.Micro"   # if A1 reports "Out of host capacity"
 # availability_domain_index = 1      # or try another availability domain
 # reserve_public_ip = true           # stable IP across rebuilds; check its cost

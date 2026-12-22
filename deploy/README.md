@@ -91,6 +91,12 @@ Rollback is the same with the previous tag.
 2), or `shape = "VM.Standard.E2.1.Micro"` (the `swap` role then makes the build
 possible), and `make plan apply` again.
 
+**A stale state lock** (`Error acquiring the state lock`) is what an `apply` cut
+short by a reboot leaves behind. Check that `Who` in the message is your machine
+and that no Terraform is running, then `terraform -chdir=terraform/stacks/oci-free
+force-unlock <ID>`. List the instances before applying again: one created by the
+interrupted run may be missing from the state.
+
 **Break-glass** (tailnet unreachable): `admin_cidrs = ["<your IP>/32"]`, `make
 plan apply`, `make configure` over the public IP, then back to `[]`.
 
@@ -130,5 +136,8 @@ A machine at home or any existing VM skips Terraform: copy
   answered **before** the rule too, because ports published by Docker go
   through DNAT and `FORWARD`, not `INPUT`. The rule stays for anything that is
   not behind Docker.
-- **Not yet run against a real OCI tenancy**: `plan` and `apply` need your
-  account. The first real `apply` is the remaining validation.
+- **Against a real OCI tenancy** (eu-madrid-1, December 2026): the state bucket
+  with its lock, the network and the security list were created, and a change to
+  `admin_cidrs` was applied. **The instance is still pending**: 416 attempts over
+  two days, on A1.Flex and E2.1.Micro, ended in *Out of host capacity*. The
+  playbook has therefore not run on a real OCI host yet.

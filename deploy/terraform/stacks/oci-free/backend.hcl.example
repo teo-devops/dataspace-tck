@@ -5,3 +5,4 @@ namespace           = "CHANGE-ME"
 region              = "eu-madrid-1"
 key                 = "dataspace-tck/oci-free.tfstate"
 config_file_profile = "DEFAULT"
+# auth              = "SecurityToken"   # with a profile from `oci session authenticate`

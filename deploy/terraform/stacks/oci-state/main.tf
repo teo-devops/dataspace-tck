@@ -15,6 +15,10 @@ variable "config_file_profile" {
   type    = string
   default = "DEFAULT"
 }
+variable "auth" {
+  type    = string
+  default = "ApiKey" # SecurityToken for a profile made by `oci session authenticate`
+}
 variable "bucket" {
   type    = string
   default = "tck-tfstate"
@@ -23,6 +27,7 @@ variable "bucket" {
 provider "oci" {
   region              = var.region
   config_file_profile = var.config_file_profile
+  auth                = var.auth
 }
 
 data "oci_objectstorage_namespace" "this" {

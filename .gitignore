@@ -5,3 +5,5 @@
 __pycache__/
 .vscode/
 .playwright-mcp/
+# Local LinkedIn drafts, never published from the repo.
+/docs/blog/linkedin-short/

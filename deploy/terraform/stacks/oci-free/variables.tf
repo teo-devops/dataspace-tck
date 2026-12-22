@@ -4,9 +4,19 @@ variable "region" {
 }
 
 variable "config_file_profile" {
-  description = "Profile in ~/.oci/config. API keys or a session token (oci session authenticate) both work."
+  description = "Profile in ~/.oci/config."
   type        = string
   default     = "DEFAULT"
+}
+
+variable "auth" {
+  description = "ApiKey for a profile with an API key; SecurityToken for one made by `oci session authenticate` (1 h, refreshable)."
+  type        = string
+  default     = "ApiKey"
+  validation {
+    condition     = contains(["ApiKey", "SecurityToken"], var.auth)
+    error_message = "auth must be ApiKey or SecurityToken."
+  }
 }
 
 variable "tenancy_ocid" {
