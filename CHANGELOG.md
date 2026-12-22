@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- `deploy/`: a shape outside Oracle's Always Free needs `paid_until`, the day from
+  which OCI stops it; tenancy quotas as code (`stacks/oci-guardrails`).
+- `deploy/`: any provider. `make existing` takes a server Terraform did not make,
+  hosts without a cloud firewall get their own, and `make verify` checks the
+  service from outside.
+
 ## v0.5.2
 
 - The published image is multi-architecture: `linux/amd64` and `linux/arm64`

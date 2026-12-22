@@ -1,0 +1,25 @@
+# Managed by Ansible (deploy/ansible/roles/firewall). Its own table: it neither
+# flushes nor depends on the rules of Docker, fail2ban or Tailscale.
+table inet dataspace_tck
+delete table inet dataspace_tck
+table inet dataspace_tck {
+  chain input {
+    type filter hook input priority 10; policy drop;
+    ct state established,related accept
+    ct state invalid drop
+    iif "lo" accept
+    iifname "tailscale0" accept
+    ip protocol icmp accept
+    meta l4proto ipv6-icmp accept
+    udp dport 68 accept
+    udp dport 546 accept
+    tcp dport { 80, 443 } accept
+{% for source in firewall_ssh_from %}
+{% if source == 'any' %}
+    tcp dport 22 accept
+{% else %}
+    {{ 'ip6' if ':' in source else 'ip' }} saddr {{ source }} tcp dport 22 accept
+{% endif %}
+{% endfor %}
+  }
+}

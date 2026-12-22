@@ -116,3 +116,56 @@ run "out_of_range_availability_domain_is_caught" {
   }
   expect_failures = [oci_core_instance.this]
 }
+
+run "a_paid_shape_needs_an_end_date" {
+  command = plan
+  variables {
+    shape = "VM.Standard.E5.Flex"
+  }
+  expect_failures = [oci_core_instance.this]
+}
+
+run "a1_beyond_the_free_allowance_needs_an_end_date" {
+  command = plan
+  variables {
+    shape = "VM.Standard.A1.Flex"
+    ocpus = 4
+  }
+  expect_failures = [oci_core_instance.this]
+}
+
+run "a_paid_shape_is_stopped_by_oci_every_day_from_its_date" {
+  command = apply
+  variables {
+    shape      = "VM.Standard.E5.Flex"
+    paid_until = "2027-01-05"
+  }
+  assert {
+    condition = (
+      oci_resource_scheduler_schedule.stop_paid[0].action == "STOP_RESOURCE" &&
+      oci_resource_scheduler_schedule.stop_paid[0].time_starts == "2027-01-05T00:00:00Z" &&
+      oci_resource_scheduler_schedule.stop_paid[0].resources[0].id == oci_core_instance.this.id
+    )
+    error_message = "The schedule must stop this instance from paid_until on."
+  }
+  assert {
+    condition     = strcontains(oci_identity_policy.stop_paid[0].statements[0], oci_resource_scheduler_schedule.stop_paid[0].id)
+    error_message = "Only this schedule may get the permission."
+  }
+}
+
+run "a_free_shape_has_no_schedule" {
+  command = plan
+  assert {
+    condition     = length(oci_resource_scheduler_schedule.stop_paid) == 0 && length(oci_identity_policy.stop_paid) == 0
+    error_message = "Always Free instances must not be stopped."
+  }
+}
+
+run "refuses_a_bad_date" {
+  command = plan
+  variables {
+    paid_until = "05/01/2027"
+  }
+  expect_failures = [var.paid_until]
+}

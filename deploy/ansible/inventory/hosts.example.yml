@@ -1,9 +1,11 @@
-# Written by `make inventory` from Terraform's output (inventory/hosts.yml, gitignored).
-# By hand for any other host (a VM at home, another cloud):
+# `make inventory` writes hosts.yml (gitignored) from Terraform's output;
+# `make existing HOST=… DOMAIN=…` writes it for a server Terraform did not make.
+# Ansible needs nothing else about the provider.
 all:
   hosts:
     tck:
       ansible_host: 203.0.113.10        # public IP for the first run; `tck` (MagicDNS) after Tailscale
-      ansible_user: ubuntu
-      host_provider: oci                # oci | generic: only the firewall role reads it
+      ansible_user: ubuntu              # needs sudo
+      host_provider: generic            # informative; no role decides by it
       tck_domain: dataspacetck.eu
+      # firewall_ssh_from: [203.0.113.7/32]   # default [any]; see roles/firewall/defaults

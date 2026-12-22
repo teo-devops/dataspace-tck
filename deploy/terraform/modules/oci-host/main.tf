@@ -167,6 +167,10 @@ resource "oci_core_instance" "this" {
     ignore_changes = [source_details[0].source_id, metadata["user_data"]]
 
     precondition {
+      condition     = local.always_free || var.paid_until != ""
+      error_message = "${var.shape} (${var.ocpus} OCPU, ${var.memory_gb} GB) is not Always Free: set paid_until, the day it must stop."
+    }
+    precondition {
       condition     = length(data.oci_core_images.ubuntu.images) > 0
       error_message = "No Canonical Ubuntu ${var.ubuntu_version} image for shape ${var.shape} in this region."
     }

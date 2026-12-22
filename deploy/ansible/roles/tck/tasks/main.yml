@@ -63,7 +63,7 @@
   register: tck_env
 
 - name: Published image, if readable
-  ansible.builtin.command: docker compose pull tck
+  ansible.builtin.command: docker compose pull --policy missing tck
   args:
     chdir: "{{ tck_dir }}/deploy/compose"
   register: tck_pull

@@ -1,0 +1,90 @@
+# nftables in a table of its own. A wrong rule must not lock anybody out: unless
+# a NEW SSH connection works, the previous rules come back at once over the
+# connection Ansible still has, and a timer drops the table if even that is gone.
+- name: nftables
+  ansible.builtin.apt:
+    name: nftables
+    state: present
+
+- name: Rules
+  ansible.builtin.template:
+    src: tck-firewall.nft.j2
+    dest: /etc/tck-firewall.nft
+    mode: "0644"
+    validate: nft -c -f %s
+    backup: true
+  register: fw_file
+
+- name: Loaded at boot, before the network
+  ansible.builtin.copy:
+    dest: /etc/systemd/system/tck-firewall.service
+    mode: "0644"
+    content: |
+      # Managed by Ansible (deploy/ansible/roles/firewall)
+      [Unit]
+      Description=Host firewall of dataspace-tck
+      DefaultDependencies=no
+      After=local-fs.target
+      Before=network-pre.target
+      Wants=network-pre.target
+      ConditionPathExists=/etc/tck-firewall.nft
+
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=/usr/sbin/nft -f /etc/tck-firewall.nft
+
+      [Install]
+      WantedBy=multi-user.target
+  register: fw_unit
+
+- name: Rules in force?
+  ansible.builtin.command: nft list table inet dataspace_tck
+  register: fw_loaded
+  changed_when: false
+  failed_when: false
+
+- name: Apply, and prove that SSH still gets in
+  when: fw_file is changed or fw_unit is changed or fw_loaded.rc != 0
+  block:
+    - name: Undo in two minutes unless confirmed
+      ansible.builtin.shell: |
+        systemctl stop tck-firewall-undo.timer 2>/dev/null
+        systemd-run --unit=tck-firewall-undo --on-active=120 /usr/sbin/nft delete table inet dataspace_tck
+      changed_when: true
+    - name: Load the rules
+      ansible.builtin.command: nft -f /etc/tck-firewall.nft
+      changed_when: true
+    # A socket opened from here and now: the connection Ansible already has
+    # would survive any rule.
+    - name: A new SSH connection works
+      ansible.builtin.wait_for:
+        host: "{{ ansible_host | default(inventory_hostname) }}"
+        port: "{{ ansible_port | default(22) }}"
+        search_regex: OpenSSH
+        timeout: 30
+      delegate_to: localhost
+      become: false
+    - name: Confirmed
+      ansible.builtin.command: systemctl stop tck-firewall-undo.timer
+      changed_when: true
+  rescue:
+    # The file too, or the next boot would load the rules that lock you out.
+    - name: Back to the previous rules
+      ansible.builtin.shell: |
+        nft delete table inet dataspace_tck
+        rm -f /etc/tck-firewall.nft
+        if [ -n "{{ fw_file.backup_file | default('') }}" ]; then
+          mv "{{ fw_file.backup_file | default('') }}" /etc/tck-firewall.nft && nft -f /etc/tck-firewall.nft
+        fi
+        systemctl stop tck-firewall-undo.timer
+      changed_when: true
+    - name: Say why
+      ansible.builtin.fail:
+        msg: "With firewall_ssh_from={{ firewall_ssh_from }} a new SSH connection from this machine does not get in. The previous rules are back."
+
+- name: Enabled at boot
+  ansible.builtin.systemd_service:
+    name: tck-firewall
+    enabled: true
+    daemon_reload: "{{ fw_unit is changed }}"
