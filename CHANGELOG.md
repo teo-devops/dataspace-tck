@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- EDC 1.0.0: as a provider, the TCK retries a DSP message the consumer answers
+  with 503 (EDC's «not yet»: a message ahead of its acknowledgement, a leased
+  entity, a token it could not verify now), with a fresh self-issued token each
+  time. A premature `TransferCompletionMessage` is also retried on 400 and 503,
+  the codes EDC 1.0.0 uses where earlier releases answered 409.
+
 - `deploy/`: a shape outside Oracle's Always Free needs `paid_until`, the day from
   which OCI stops it; tenancy quotas as code (`stacks/oci-guardrails`).
 - `deploy/`: any provider. `make existing` takes a server Terraform did not make,
