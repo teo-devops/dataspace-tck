@@ -495,12 +495,16 @@ func (pv *Proveedor) pideTransferencia(w http.ResponseWriter, v *identidad.Verif
 		pv.cambio.Broadcast()
 		pv.mu.Unlock()
 		// La forma de EDR que leen los planos de datos de EDC y sus adaptadores:
-		// endpoint + access_token.
+		// endpoint + access_token. authorization y authType son los nombres de
+		// DSP 2025-1 y Data Plane Signaling: un plano de datos que solo lea esos
+		// llamaria sin token (401).
 		pv.envia(t.consumidor, t.callback+"/transfers/"+t.cpid+"/start", "TransferStartMessage", map[string]any{
 			"@context": []string{ContextoDSP}, "@type": "TransferStartMessage", "providerPid": t.ppid, "consumerPid": t.cpid,
 			"dataAddress": map[string]any{"@type": "DataAddress", "endpointType": "http", "endpoint": end,
 				"endpointProperties": []map[string]string{
 					{"@type": "EndpointProperty", "name": "access_token", "value": t.token},
+					{"@type": "EndpointProperty", "name": "authorization", "value": t.token},
+					{"@type": "EndpointProperty", "name": "authType", "value": "bearer"},
 					{"@type": "EndpointProperty", "name": "https://w3id.org/edc/v0.0.1/ns/type", "value": "http"},
 					{"@type": "EndpointProperty", "name": "https://w3id.org/edc/v0.0.1/ns/endpoint", "value": end},
 				}},
@@ -686,8 +690,8 @@ func (pv *Proveedor) cierraPush(t *transferencia, n int64, que string, ok bool) 
 	if ok {
 		base["@type"] = "TransferCompletionMessage"
 		// El consumidor puede no haber llegado aun a STARTED (EDC lo hace en
-		// diferido, tras avisar a su plano de datos) y responde 409 a un
-		// completion prematuro. Se reintenta un rato antes de darlo por malo.
+		// diferido, tras avisar a su plano de datos) y rechaza un completion
+		// prematuro (ver `prematuro`). Se reintenta un rato antes de darlo por malo.
 		var err error
 		for i := 0; i < 15; i++ {
 			time.Sleep(time.Second)
@@ -698,7 +702,7 @@ func (pv *Proveedor) cierraPush(t *transferencia, n int64, que string, ok bool) 
 				return
 			}
 			err = pv.envia(t.consumidor, t.callback+"/transfers/"+t.cpid+"/completion", "TransferCompletionMessage", base)
-			if err == nil || !strings.Contains(err.Error(), "answered 409") {
+			if !prematuro(err) {
 				break
 			}
 		}
@@ -851,32 +855,72 @@ func (pv *Proveedor) datos(w http.ResponseWriter, r *http.Request, ppid string) 
 	pv.anota(Evento{Tipo: "Download", Detalle: fmt.Sprintf("%s: %d of %d bytes", ppid, n, pv.Bytes)})
 }
 
-// envia un mensaje al callback del consumidor, con el token del TCK.
+// Reintentos de un mensaje que el consumidor contesta con 503. EDC 1.0.0 lo
+// usa para «todavia no»: el mensaje llego antes que el acuse del anterior
+// (#6248), la entidad esta en lease (#6217) o la verificacion del token no se
+// pudo completar (#6226). Es la señal de que reintente, no un rechazo.
+var (
+	reintentos503 = 10
+	espera503     = 500 * time.Millisecond
+)
+
+// envia un mensaje al callback del consumidor, con el token del TCK. Cada
+// intento lleva un token nuevo: EDC registra el jti y rechazaria el repetido.
 func (pv *Proveedor) envia(aud, url, tipo string, cuerpo any) error {
 	ev := Evento{Tipo: "Send " + tipo, DID: aud, Detalle: url}
-	tok, err := pv.P.TokenAutoemitido(aud)
-	if err == nil {
-		b, _ := json.Marshal(cuerpo)
-		ctx, fin := context.WithTimeout(red.ConBusqueda(context.Background(), pv.Busqueda), 30*time.Second)
-		defer fin()
-		req, _ := http.NewRequestWithContext(ctx, http.MethodPost, url, strings.NewReader(string(b)))
-		req.Header.Set("Content-Type", "application/json")
-		req.Header.Set("Authorization", "Bearer "+tok)
-		var res *http.Response
-		if res, err = red.Cliente().Do(req); err == nil {
-			rb, _ := io.ReadAll(io.LimitReader(res.Body, 2048))
-			res.Body.Close()
-			ev.Detalle += fmt.Sprintf(" -> %d", res.StatusCode)
-			if res.StatusCode/100 != 2 {
-				err = fmt.Errorf("the consumer answered %d: %.300s", res.StatusCode, rb)
-			}
+	b, _ := json.Marshal(cuerpo)
+	var err error
+	for intento := 0; ; intento++ {
+		var estado int
+		estado, err = pv.enviaUna(aud, url, b, &ev)
+		if estado != http.StatusServiceUnavailable || intento >= reintentos503 {
+			break
 		}
+		time.Sleep(espera503)
 	}
 	if err != nil {
 		ev.Error = err.Error()
 	}
 	pv.anota(ev)
 	return err
+}
+
+func (pv *Proveedor) enviaUna(aud, url string, b []byte, ev *Evento) (int, error) {
+	tok, err := pv.P.TokenAutoemitido(aud)
+	if err != nil {
+		return 0, err
+	}
+	ctx, fin := context.WithTimeout(red.ConBusqueda(context.Background(), pv.Busqueda), 30*time.Second)
+	defer fin()
+	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, url, strings.NewReader(string(b)))
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Authorization", "Bearer "+tok)
+	res, err := red.Cliente().Do(req)
+	if err != nil {
+		return 0, err
+	}
+	rb, _ := io.ReadAll(io.LimitReader(res.Body, 2048))
+	res.Body.Close()
+	ev.Detalle += fmt.Sprintf(" -> %d", res.StatusCode)
+	if res.StatusCode/100 != 2 {
+		return res.StatusCode, fmt.Errorf("the consumer answered %d: %.300s", res.StatusCode, rb)
+	}
+	return res.StatusCode, nil
+}
+
+// prematuro: lo que un consumidor EDC contesta a un TransferCompletionMessage
+// que llega antes de que el haya pasado a STARTED. Hasta 1.0.0-RC9 era 409;
+// en 1.0.0 es 400 (#6222, codigos alineados con el binding DSP) o 503 (#6272).
+func prematuro(err error) bool {
+	if err == nil {
+		return false
+	}
+	for _, c := range []string{"answered 409", "answered 400", "answered 503"} {
+		if strings.Contains(err.Error(), c) {
+			return true
+		}
+	}
+	return false
 }
 
 func errorDSP(w http.ResponseWriter, estado int, motivo string) {

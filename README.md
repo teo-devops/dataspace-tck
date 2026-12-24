@@ -125,6 +125,7 @@ names:
 | `kind-mvd-cluster-push.json` | Full cycle between connectors, Bento PUSH |
 | `kind-mvd-tck-consumer.json`, `kind-mvd-tck-consumer-push.json` | The TCK as consumer |
 | `kind-mvd-tck-provider.json`, `kind-mvd-tck-provider-push.json` | The TCK as provider |
+| `kind-edc100-tck-provider.json`, `kind-edc100-tck-provider-push.json` | The TCK as provider of an EDC 1.0.0 consumer (dsgen, `overlays/kind-edc100`) |
 | `kind-sandbox*.json` | Sandbox issuer, holder side and the TCK as provider trusting only the sandbox |
 
 Real example reports, and how to read them, are in [`docs/reports/`](docs/reports/README.md).
@@ -135,10 +136,10 @@ Kustomize, with one base and one overlay per target:
 
 | Overlay | Purpose |
 |---|---|
-| `overlays/kind`, `overlays/kind-demo` | Lab inside a KinD data space: `-private-network`, no proof of control, did:web over http |
+| `overlays/kind`, `overlays/kind-demo`, `overlays/kind-edc100` | Lab inside a KinD data space: `-private-network`, no proof of control, did:web over http |
 | `overlays/prod` | Public service managed by **Argo CD**: TLS on a Gateway API listener with cert-manager, proof of control required, pinned image. Prerequisites and domain in its [README](overlays/prod/README.md) |
 
-`scripts/check-manifests.sh` renders all three and checks that prod carries no lab
+`scripts/check-manifests.sh` renders them all and checks that prod carries no lab
 flags, no platform resources and no unversioned image; CI runs it on every PR.
 Outside Kubernetes, [`deploy/compose`](deploy/compose/compose.yaml) runs it behind
 Caddy with automatic TLS.
