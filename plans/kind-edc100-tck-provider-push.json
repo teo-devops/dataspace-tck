@@ -1,0 +1,56 @@
+{
+  "name": "edc100 · the TCK as provider of an EDC 1.0.0 consumer · Bento PUSH",
+  "levels": [
+    "identity",
+    "provider"
+  ],
+  "cases": [
+    "IDN:*",
+    "PRV:*"
+  ],
+  "_where": "For the TCK deployed with overlays/kind-edc100 against dsgen's `edc100` MVP (EDC 1.0.0). TCK_API_KEY: the consumer-management-key Secret. TCK_ADMIN_KEY: base64(admin).<issuer-admin-key secret>. Needs issuer.autoAttest in the MVP spec.",
+  "identity": {
+    "did_http": true
+  },
+  "network": {
+    "search_domain": "dataspace-edc100"
+  },
+  "issuer": {
+    "did": "did:web:issuerservice%3A10016:issuer",
+    "definitions": [
+      "membership-credential-def"
+    ],
+    "registration": {
+      "url": "http://issuerservice:10013/api/admin/v1/participants/issuer/holders",
+      "headers": {
+        "X-Api-Key": "${TCK_ADMIN_KEY}"
+      }
+    }
+  },
+  "consumer": {
+    "id": "did:web:consumer-identityhub%3A7083:consumer",
+    "driver": "edc-mgmt-v4",
+    "management": "http://consumer-controlplane:8081/api/management",
+    "headers": {
+      "X-Api-Key": "${TCK_API_KEY}"
+    }
+  },
+  "tck_provider": {
+    "requires": [
+      "MembershipCredential"
+    ],
+    "issuers": [
+      "did:web:issuerservice%3A10016:issuer"
+    ],
+    "formats": [
+      "HttpBento-PUSH"
+    ],
+    "bytes": 1048576
+  },
+  "transfer": {
+    "type": "HttpBento-PUSH"
+  },
+  "push": {
+    "destination": "connector"
+  }
+}

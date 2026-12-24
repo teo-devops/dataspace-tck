@@ -3,6 +3,7 @@
 package proveedor
 
 import (
+	"encoding/json"
 	"errors"
 	"net/http"
 	"net/http/httptest"
@@ -100,5 +101,43 @@ func TestPrematuro(t *testing.T) {
 		if got := prematuro(c.err); got != c.want {
 			t.Errorf("%v: %v", c.err, got)
 		}
+	}
+}
+
+// El TransferStartMessage de un PULL lleva el token con el nombre de EDC y con
+// los de DSP 2025-1: un plano de datos lee uno u otro.
+func TestInicioDePullLlevaElTokenConLosDosNombres(t *testing.T) {
+	red.Configura(true)
+	defer red.Configura(false)
+	recibido := make(chan map[string]any, 1)
+	consumidor := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var m map[string]any
+		_ = json.NewDecoder(r.Body).Decode(&m)
+		recibido <- m
+	}))
+	defer consumidor.Close()
+
+	p, _ := identidad.Nuevo("http://tck.example")
+	pv := Nuevo(p, identidad.Exigencias{}, []string{"HttpData-PULL"}, 1, "")
+	pv.negs["n1"] = &negociacion{acuerdo: "a1", consumidor: "did:web:consumidor", estado: "FINALIZED"}
+	w := httptest.NewRecorder()
+	pv.pideTransferencia(w, &identidad.Verificacion{DID: "did:web:consumidor"}, map[string]any{
+		"consumerPid": "c1", "callbackAddress": consumidor.URL, "agreementId": "a1", "format": "HttpData-PULL"})
+	if w.Code != http.StatusCreated {
+		t.Fatalf("transferencia: %d %s", w.Code, w.Body)
+	}
+	var m map[string]any
+	select {
+	case m = <-recibido:
+	case <-time.After(5 * time.Second):
+		t.Fatal("no llego el TransferStartMessage")
+	}
+	props := map[string]string{}
+	for _, x := range m["dataAddress"].(map[string]any)["endpointProperties"].([]any) {
+		e := x.(map[string]any)
+		props[e["name"].(string)] = e["value"].(string)
+	}
+	if props["access_token"] == "" || props["authorization"] != props["access_token"] || props["authType"] != "bearer" {
+		t.Fatalf("propiedades del EDR: %v", props)
 	}
 }

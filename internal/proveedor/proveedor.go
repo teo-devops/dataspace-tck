@@ -495,12 +495,16 @@ func (pv *Proveedor) pideTransferencia(w http.ResponseWriter, v *identidad.Verif
 		pv.cambio.Broadcast()
 		pv.mu.Unlock()
 		// La forma de EDR que leen los planos de datos de EDC y sus adaptadores:
-		// endpoint + access_token.
+		// endpoint + access_token. authorization y authType son los nombres de
+		// DSP 2025-1 y Data Plane Signaling: un plano de datos que solo lea esos
+		// llamaria sin token (401).
 		pv.envia(t.consumidor, t.callback+"/transfers/"+t.cpid+"/start", "TransferStartMessage", map[string]any{
 			"@context": []string{ContextoDSP}, "@type": "TransferStartMessage", "providerPid": t.ppid, "consumerPid": t.cpid,
 			"dataAddress": map[string]any{"@type": "DataAddress", "endpointType": "http", "endpoint": end,
 				"endpointProperties": []map[string]string{
 					{"@type": "EndpointProperty", "name": "access_token", "value": t.token},
+					{"@type": "EndpointProperty", "name": "authorization", "value": t.token},
+					{"@type": "EndpointProperty", "name": "authType", "value": "bearer"},
 					{"@type": "EndpointProperty", "name": "https://w3id.org/edc/v0.0.1/ns/type", "value": "http"},
 					{"@type": "EndpointProperty", "name": "https://w3id.org/edc/v0.0.1/ns/endpoint", "value": end},
 				}},

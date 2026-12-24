@@ -14,7 +14,7 @@ bad() { echo "✗ $*" >&2; failures=$((failures + 1)); }
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 
-for o in kind kind-demo prod; do
+for o in kind kind-demo kind-edc100 prod; do
   kubectl kustomize "overlays/$o" > "$tmp/$o.yaml" || { bad "overlays/$o does not render"; continue; }
   echo "✓ overlays/$o renders"
 done
