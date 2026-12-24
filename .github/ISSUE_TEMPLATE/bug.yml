@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: input
     id: version
-    attributes: {label: TCK version, description: "`dstck version`, or the one shown in the web header", placeholder: v0.5.2}
+    attributes: {label: TCK version, description: "`dstck version`, or the one shown in the web header", placeholder: v0.5.3}
     validations: {required: true}
   - type: input
     id: connector
